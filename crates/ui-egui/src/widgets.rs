@@ -809,7 +809,7 @@ pub fn more_menu<R>(ui: &mut Ui, app_name: &str, add_contents: impl FnOnce(&mut 
 pub fn social_icons(ui: &mut Ui, size: f32) {
     let links: Vec<IconLink> = artcraft_launcher_core::catalog::SOCIAL
         .iter()
-        .map(|(name, url)| IconLink { name, label: (*name).to_string(), tip: crate::i18n::fmt(tl!("ArtCraft on {name}"), &[("name", name)]), url })
+        .map(|(name, url)| IconLink { name, label: (*name).to_string(), tip: crate::i18n::fmt(tl!("ICASYS on {name}"), &[("name", name)]), url })
         .collect();
     icon_links(ui, size, &links);
 }
@@ -975,16 +975,16 @@ mod tests {
     #[test]
     fn external_openers_refuse_hostile_urls() {
         let ctx = egui::Context::default();
-        let release_asset = "https://github.com/storytold/photocraft/releases/download/v0.5.0/photocraft-0.5.0-macos-universal.dmg";
+        let release_asset = "https://github.com/arodrigosote/photocraft/releases/download/v0.5.0/photocraft-0.5.0-macos-universal.dmg";
         open_external_link(&ctx, release_asset);
         assert_eq!(opened_urls(&ctx), vec![release_asset.to_string()]);
 
         ctx.output_mut(|out| out.commands.clear());
         for hostile in [
-            "https://github.com/storytold/photocraft/releases/download/v0.5.0/photocraft.dmg|calc.exe",
-            "https://github.com/storytold/photocraft/releases/download/v0.5.0/photocraft.dmg&whoami",
-            "https://github.com/storytold/photocraft/releases/download/v0.5.0/photocraft.dmg`id`",
-            "https://github.com/storytold/photocraft/releases/download/v0.5.0/photocraft.dmg\nnext",
+            "https://github.com/arodrigosote/photocraft/releases/download/v0.5.0/photocraft.dmg|calc.exe",
+            "https://github.com/arodrigosote/photocraft/releases/download/v0.5.0/photocraft.dmg&whoami",
+            "https://github.com/arodrigosote/photocraft/releases/download/v0.5.0/photocraft.dmg`id`",
+            "https://github.com/arodrigosote/photocraft/releases/download/v0.5.0/photocraft.dmg\nnext",
             "https://user@evil.example/photocraft.dmg",
             "https:///path",
             "javascript:alert(1)",

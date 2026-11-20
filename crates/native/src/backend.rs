@@ -453,7 +453,7 @@ impl NativeBackend {
             restarting
         };
         if restarting {
-            let result = Err("ArtCraft Launcher is restarting to finish its update. Try again once it's back.".into());
+            let result = Err("ICASYS Lanzador is restarting to finish its update. Try again once it's back.".into());
             self.shared.emit(Event::JobFinished { app: app.id.to_string(), result });
             return false;
         }
@@ -573,7 +573,7 @@ impl NativeBackend {
         let (Some(install), Some(platform)) = (self.shared.self_install.get().cloned().flatten(), self.platform) else {
             self.shared.emit(Event::JobFinished {
                 app: id,
-                result: Err("this copy of ArtCraft Launcher can't update itself; download the new version instead".into()),
+                result: Err("this copy of ICASYS Lanzador can't update itself; download the new version instead".into()),
             });
             return;
         };
@@ -973,7 +973,7 @@ fn restart_blocked(mut busy: Vec<&str>) -> String {
         _ => (busy.join(", "), "were", "them"),
     };
     format!(
-        "ArtCraft Launcher didn't restart to update: {names} {were} still installing. Answer or close any password prompt, \
+        "ICASYS Lanzador didn't restart to update: {names} {were} still installing. Answer or close any password prompt, \
          let {them} finish or cancel {them}, then press Update and restart again."
     )
 }
@@ -1116,6 +1116,11 @@ fn check_plan(http: &Http, mirror: Option<&String>, pre: bool, paths: &Paths, sh
     } else if pre {
         // The feed serves stable releases only; with pre-releases on, GitHub decides.
         (None, Fallback { trust_feed: false, github_every: EARLY_GITHUB_EVERY })
+    } else if feed_url().is_empty() {
+        // ICASYS: no release feed (feed::FEED_URL): GitHub answers every app, freely until the window has
+        // loaded, then at most hourly per app (a check the user presses still asks at once).
+        let loaded = shared.loaded.load(Ordering::SeqCst);
+        (None, Fallback { trust_feed: false, github_every: if loaded { GITHUB_FALLBACK_EVERY } else { EARLY_GITHUB_EVERY } })
     } else {
         feed_and_fallback(http, paths, shared)
     }
@@ -1388,7 +1393,7 @@ fn feed_url() -> String {
     std::env::var("ARTCRAFT_LAUNCHER_FEED_URL")
         .ok()
         .filter(|u| feed_url_override_allowed(u, cfg!(feature = "local-mirror")))
-        .unwrap_or_else(|| artcraft_launcher_core::feed::FEED_URL.to_string())
+        .unwrap_or_else(|| artcraft_launcher_core::feed::FEED_URL.unwrap_or_default().to_string())
 }
 
 fn feed_url_override_allowed(url: &str, allow_https: bool) -> bool {
@@ -1904,7 +1909,7 @@ mod tests {
     fn feed() -> Feed {
         Feed::parse(
             r#"{"release_info": {"apps": {
-            "photocraft": {"repo": "storytold/photocraft", "latest_release": {"tag": "v0.6.0"}, "app_last_fetched": "2026-10-09T13:00:00Z"}
+            "photocraft": {"repo": "arodrigosote/photocraft", "latest_release": {"tag": "v0.6.0"}, "app_last_fetched": "2026-10-09T13:00:00Z"}
         }}}"#,
         )
         .unwrap()

@@ -15,14 +15,19 @@ use crate::paths::Paths;
 
 pub use craft_update::self_update::{FINISH_FLAG, Install, PRETEND_VAR, is_self_updating};
 
+/// ICASYS: the Lanzador never downloads or installs a new copy of itself (see [`current`]).
+const NO_SELF_UPDATE: bool = true;
+
 /// The version this launcher counts as (see [`PRETEND_VAR`]).
 pub fn current_version() -> Option<Version> {
     craft_update::self_update::current_version(&craft_update::suite::LAUNCHER, env!("CARGO_PKG_VERSION"))
 }
 
 /// How this copy is installed, if it's one the launcher knows how to replace.
+/// ICASYS: none. The Lanzador never replaces itself (craft-update would fetch and run a new copy): a newer release is
+/// offered as a link to its release page, like the ICASYS apps, which are updated by ICASYS.
 pub fn current() -> Option<Install> {
-    craft_update::self_update::current(&craft_update::suite::LAUNCHER)
+    None
 }
 
 fn to_update_paths(paths: &Paths) -> craft_update::Paths {
@@ -92,10 +97,14 @@ pub fn update(
     phase: &mut dyn FnMut(JobPhase),
     last: &dyn Fn() -> Result<(), String>,
 ) -> Result<(), String> {
+    if NO_SELF_UPDATE {
+        let _ = (install, platform, paths, stop, &phase, &last);
+        return Err(format!("ICASYS Lanzador doesn't update itself: download {} from {}", release.version_label(), release.html_url));
+    }
     let update_release = to_update_release(release);
     let update_platform = to_update_platform(platform);
     let update_paths = to_update_paths(paths);
-    let update_http = craft_update::Http::new("ArtCraft-Launcher/SelfUpdate")?;
+    let update_http = craft_update::Http::new("ICASYS-Lanzador/SelfUpdate")?;
     let mut update_phase = |p: craft_update::JobPhase| {
         phase(match p {
             craft_update::JobPhase::Downloading { done, total } => JobPhase::Downloading { done, total },

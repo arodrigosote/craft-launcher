@@ -1,0 +1,131 @@
+[
+ {
+  "html_url": "https://github.com/arodrigosote/photocraft/releases/tag/icasys-v0.23.1-1",
+  "tag_name": "icasys-v0.23.1-1",
+  "name": "ICASYS Foto 0.23.1 · edición ICASYS 1 (vista previa)",
+  "draft": false,
+  "prerelease": true,
+  "published_at": "2026-11-20T04:34:26Z",
+  "body": "# ICASYS Foto 0.23.1 — edición ICASYS 1\n\nEdición de **ICASYS** (<https://icasys.mx>) del programa de código abierto **PhotoCraft**, creado por el equipo y la comunidad de **ArtCraft** (<https://getartcraft.com>). No es un producto de ArtCraft ni cuenta con su respaldo.\n\n## Descargas\n\n| Archivo | Sis",
+  "assets": [
+   {
+    "name": "icasys-foto-0.23.1-macos-universal.dmg",
+    "size": 165159024,
+    "digest": "sha256:c34b41063ff81668003d336308b50f818c9a98966ea1ecc3ad37381a97838e42",
+    "browser_download_url": "https://github.com/arodrigosote/photocraft/releases/download/icasys-v0.23.1-1/icasys-foto-0.23.1-macos-universal.dmg"
+   },
+   {
+    "name": "icasys-foto-0.23.1-windows-x64.msi",
+    "size": 68485120,
+    "digest": "sha256:890d2d6e9f7aa357ff73ae7c85b7a38b32b9e670dfa960c7783bc257b3c08d30",
+    "browser_download_url": "https://github.com/arodrigosote/photocraft/releases/download/icasys-v0.23.1-1/icasys-foto-0.23.1-windows-x64.msi"
+   },
+   {
+    "name": "icasys-foto_0.23.1-icasys1_amd64.deb",
+    "size": 61045836,
+    "digest": "sha256:146e12fbc5635ac4871c134184683824a0c55ce1eb77bbfd5c8a4506ba5be6ed",
+    "browser_download_url": "https://github.com/arodrigosote/photocraft/releases/download/icasys-v0.23.1-1/icasys-foto_0.23.1-icasys1_amd64.deb"
+   },
+   {
+    "name": "manifest.json",
+    "size": 1769,
+    "digest": "sha256:240026efdd09b69e0c722d192858bce1e3310d91a5729c1c573f45cf340bddf0",
+    "browser_download_url": "https://github.com/arodrigosote/photocraft/releases/download/icasys-v0.23.1-1/manifest.json"
+   },
+   {
+    "name": "SHA256SUMS.txt",
+    "size": 309,
+    "digest": "sha256:e8724fdea9c38821dbe67b4ce387ba08a9331bfcffe0286bc03ef1f1f67f4ad1",
+    "browser_download_url": "https://github.com/arodrigosote/photocraft/releases/download/icasys-v0.23.1-1/SHA256SUMS.txt"
+   }
+  ]
+ },
+ {
+  "html_url": "https://github.com/arodrigosote/photocraft/releases/tag/icasys-v0.8.2-2",
+  "tag_name": "icasys-v0.8.2-2",
+  "name": "ICASYS Foto 0.8.2 · edición ICASYS 1 (vista previa)",
+  "draft": false,
+  "prerelease": true,
+  "published_at": "2026-10-15T01:42:51Z",
+  "body": "# ICASYS Foto 0.8.2 — edición ICASYS 1\n\nEdición de **ICASYS** (<https://icasys.mx>) del programa de código abierto **PhotoCraft**, creado por el equipo y la comunidad de **ArtCraft** (<https://getartcraft.com>). No es un producto de ArtCraft ni cuenta con su respaldo.\n\n## Descargas\n\n| Archivo | Sist",
+  "assets": [
+   {
+    "name": "icasys-foto-0.8.2-macos-universal.dmg",
+    "size": 98371379,
+    "digest": "sha256:cb674e6f87821ef04eeba3d699dbce3253e46ae5ead2577d30bfa499707b928a",
+    "browser_download_url": "https://github.com/arodrigosote/photocraft/releases/download/icasys-v0.8.2-2/icasys-foto-0.8.2-macos-universal.dmg"
+   },
+   {
+    "name": "icasys-foto-0.8.2-windows-x64.msi",
+    "size": 40628224,
+    "digest": "sha256:4f28e445adb7480598f9a96f082069dc024d96807b4e78199ad7972683683607",
+    "browser_download_url": "https://github.com/arodrigosote/photocraft/releases/download/icasys-v0.8.2-2/icasys-foto-0.8.2-windows-x64.msi"
+   },
+   {
+    "name": "icasys-foto_0.8.2-icasys1_amd64.deb",
+    "size": 39442830,
+    "digest": "sha256:36c4860386e1c8e1b01653fb114b1ae883bd7023991875c6174e920659763134",
+    "browser_download_url": "https://github.com/arodrigosote/photocraft/releases/download/icasys-v0.8.2-2/icasys-foto_0.8.2-icasys1_amd64.deb"
+   },
+   {
+    "name": "manifest.json",
+    "size": 1745,
+    "digest": "sha256:e4f7892d4d253cf23de1819be3aada61a7809f5c895dc7e235f2c8fb4ef47ec8",
+    "browser_download_url": "https://github.com/arodrigosote/photocraft/releases/download/icasys-v0.8.2-2/manifest.json"
+   },
+   {
+    "name": "SHA256SUMS.txt",
+    "size": 306,
+    "digest": "sha256:50bb85e362388da25d2c5c0438fd0594894c4e32bea76111b61cef801a68e854",
+    "browser_download_url": "https://github.com/arodrigosote/photocraft/releases/download/icasys-v0.8.2-2/SHA256SUMS.txt"
+   }
+  ]
+ },
+ {
+  "html_url": "https://github.com/arodrigosote/photocraft/releases/tag/icasys-v0.8.2-1",
+  "tag_name": "icasys-v0.8.2-1",
+  "name": "ICASYS Foto 0.8.2 · edición ICASYS 1 (vista previa)",
+  "draft": false,
+  "prerelease": true,
+  "published_at": "2026-10-14T07:21:58Z",
+  "body": "# ICASYS Foto 0.8.2 — edición ICASYS 1\n\nEdición de **ICASYS** (<https://icasys.mx>) del programa de código abierto **PhotoCraft**, creado por el equipo y la comunidad de **ArtCraft** (<https://getartcraft.com>). No es un producto de ArtCraft ni cuenta con su respaldo.\n\n## Descargas\n\n| Archivo | Sist",
+  "assets": [
+   {
+    "name": "icasys-foto-0.8.2-linux-x86_64.tar.gz",
+    "size": 48575349,
+    "digest": "sha256:94ebaa8157c5c263bfba21486873fdcf3cb3ede7708744c06f8aa15fd81f1fe9",
+    "browser_download_url": "https://github.com/arodrigosote/photocraft/releases/download/icasys-v0.8.2-1/icasys-foto-0.8.2-linux-x86_64.tar.gz"
+   },
+   {
+    "name": "icasys-foto-0.8.2-macos-universal.dmg",
+    "size": 98371370,
+    "digest": "sha256:446823524d04221fd2ef07d974d1cc5a25b0606dcb8a6362e2bb039b7e29c776",
+    "browser_download_url": "https://github.com/arodrigosote/photocraft/releases/download/icasys-v0.8.2-1/icasys-foto-0.8.2-macos-universal.dmg"
+   },
+   {
+    "name": "icasys-foto-0.8.2-windows-x64.zip",
+    "size": 45989560,
+    "digest": "sha256:acad2ca22a5ea9c6dada2ab74488240d7f332f544f10ae37d763812eb43619dd",
+    "browser_download_url": "https://github.com/arodrigosote/photocraft/releases/download/icasys-v0.8.2-1/icasys-foto-0.8.2-windows-x64.zip"
+   },
+   {
+    "name": "icasys-foto_0.8.2-icasys1_amd64.deb",
+    "size": 39448470,
+    "digest": "sha256:5751b6cc2d6c9978f5f66308f3029a4bf24d498b42dfab5b867e327cb43caf41",
+    "browser_download_url": "https://github.com/arodrigosote/photocraft/releases/download/icasys-v0.8.2-1/icasys-foto_0.8.2-icasys1_amd64.deb"
+   },
+   {
+    "name": "manifest.json",
+    "size": 2111,
+    "digest": "sha256:a1af3326b41b99f35c9e08bf2310cda3d6f0c6678ee9775e1d373101c57ecd35",
+    "browser_download_url": "https://github.com/arodrigosote/photocraft/releases/download/icasys-v0.8.2-1/manifest.json"
+   },
+   {
+    "name": "SHA256SUMS.txt",
+    "size": 410,
+    "digest": "sha256:9c0976acd7d92d8aeb5afb4149888d09479866149c81d2fa07f5854e67e82c19",
+    "browser_download_url": "https://github.com/arodrigosote/photocraft/releases/download/icasys-v0.8.2-1/SHA256SUMS.txt"
+   }
+  ]
+ }
+]

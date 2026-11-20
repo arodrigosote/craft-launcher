@@ -20,7 +20,7 @@
 # {what}, {unit}, {real}, {e} must appear in translation.
 
 	Launcher	Launcher
-	Craft App Suite	Craft App Suite
+	ICASYS Apps	ICASYS Apps
 	by {name}	von {name}
 	Open Source Tools for Creatives, Makers, and Builders	Open-Source-Werkzeuge für Kreative, Maker und Entwickler
 	Settings	Einstellungen
@@ -41,7 +41,7 @@
 	Installed version	Installierte Version
 	Latest version	Neueste Version
 	Newest release	Neueste Veröffentlichung
-	Discord	Discord
+	ICASYS Community	ICASYS-Community
 	GitHub	GitHub
 	Website	Website
 	Classic apps	Klassische Apps
@@ -52,8 +52,8 @@
 	Open	Öffnen
 	Open {version}	{version} öffnen
 	Open {installed} without updating. {latest} stays available.	{installed} ohne Aktualisierung öffnen. {latest} bleibt verfügbar.
-	{latest} is out, but ArtCraft Launcher can't install it over this copy.	{latest} ist erschienen, aber ArtCraft Launcher kann es nicht über diese Installation installieren.
-	ArtCraft Launcher can't install version {version} over this copy.	ArtCraft Launcher kann Version {version} nicht über diese Installation installieren.
+	{latest} is out, but ICASYS Lanzador can't install it over this copy.	{latest} ist erschienen, aber ICASYS Lanzador kann es nicht über diese Installation installieren.
+	ICASYS Lanzador can't install version {version} over this copy.	ICASYS Lanzador kann Version {version} nicht über diese Installation installieren.
 	Download for {os}	Für {os} herunterladen
 	Download	Herunterladen
 	Coming soon	Demnächst
@@ -85,7 +85,7 @@
 	{name} wasn't opened: a quote in its launch options isn't closed.	{name} wurde nicht geöffnet: Ein Anführungszeichen in den Startoptionen wird nicht geschlossen.
 	Save	Speichern
 	All releases	Alle Versionen
-	ArtCraft Launcher {version} is available.	ArtCraft Launcher {version} ist verfügbar.
+	ICASYS Lanzador {version} is available.	ICASYS Lanzador {version} ist verfügbar.
 	Dismiss	Ausblenden
 	Update and restart	Aktualisieren und neu starten
 	A new version is available. Would you like to relaunch with the updated version?	Eine neue Version ist verfügbar. Mit der neuen Version neu starten?
@@ -96,7 +96,7 @@
 	Released {date}	Veröffentlicht am {date}
 	Open on GitHub	Auf GitHub öffnen
 	Close	Schließen
-	ArtCraft Launcher {version}	ArtCraft Launcher {version}
+	ICASYS Lanzador {version}	ICASYS Lanzador {version}
 	Only when I ask	Nur manuell
 	Automatically download and install updates	Updates automatisch herunterladen und installieren
 	Ask for permission once when updating all apps	Beim Aktualisieren aller Apps nur einmal nach Berechtigung fragen
@@ -109,14 +109,14 @@
 	Updates always use the format an app was installed with.	Updates verwenden immer das Format, mit dem eine App installiert wurde.
 	Running in the background	Im Hintergrund ausführen
 	Keep running in the tray when the window is closed	Beim Schließen des Fensters im Infobereich weiterlaufen
-	ArtCraft Launcher is still running	ArtCraft Launcher läuft weiter
+	ICASYS Lanzador is still running	ICASYS Lanzador läuft weiter
 	It's in the tray: open it or quit it from the tray icon, or turn this off in the settings.	Er ist im Infobereich: dort über das Symbol öffnen oder beenden, oder das in den Einstellungen abschalten.
 	Show the window on the current desktop	Fenster auf dem aktuellen Schreibtisch zeigen
-	Start ArtCraft Launcher when I log in	ArtCraft Launcher bei der Anmeldung starten
+	Start ICASYS Lanzador when I log in	ICASYS Lanzador bei der Anmeldung starten
 	Community	Community
-	Questions, ideas and news from the ArtCraft team	Fragen, Ideen und Neuigkeiten vom ArtCraft-Team
+	Help and information from ICASYS	Help and information from ICASYS
 	Appearance	Erscheinungsbild
-	Quit ArtCraft Launcher	ArtCraft Launcher beenden
+	Quit ICASYS Lanzador	ICASYS Lanzador beenden
 	Done	Fertig
 	Uninstall {name}?	{name} deinstallieren?
 	The app will be moved to the Trash. Your documents and settings stay.	Die App wird in den Papierkorb verschoben. Deine Dokumente und Einstellungen bleiben erhalten.
@@ -147,7 +147,7 @@
 	Apps you hid	Apps, die du ausgeblendet hast
 	Checked {ago} · using {sources}	Zuletzt geprüft: {ago} · über {sources}
 	{a} and {b}	{a} und {b}
-	Join the Discord	Dem Discord beitreten
+	Visit ICASYS	ICASYS besuchen
 	Learn more	Mehr erfahren
 	Minimize	Minimieren
 	Maximize	Maximieren
@@ -157,7 +157,7 @@
 	Open link	Link öffnen
 	Update	Aktualisieren
 	{name} icon	{name}-Symbol
-	Loading ArtCraft Launcher…	ArtCraft Launcher wird geladen…
+	Loading ICASYS Lanzador…	ICASYS Lanzador wird geladen…
 	Cancel update	Update abbrechen
 	Stop waiting; the update can be started again later	Nicht mehr warten; das Update kann später erneut gestartet werden
 	Download again	Erneut herunterladen
@@ -220,8 +220,7 @@ month	Dec	Dez.
 	Installing for {platform}	Installation für {platform}
 	Downloads for {platform}	Downloads für {platform}
 	No downloads for this system	Keine Downloads für dieses System
-	Join the ArtCraft community on Discord	Tritt der ArtCraft-Community auf Discord bei
-	ArtCraft on {name}	ArtCraft auf {name}
+	ICASYS on {name}	ICASYS on {name}
 	Couldn't open {name}: {e}	{name} konnte nicht geöffnet werden: {e}
 	Download cancelled	Download abgebrochen
 	Available to install	Installierbar
@@ -241,7 +240,7 @@ month	Dec	Dez.
 	Version {version} installed	Version {version} installiert
 	Version {latest}	Version {latest}
 	No release published yet	Noch keine Version veröffentlicht
-	ArtCraft Launcher	ArtCraft Launcher
+	ICASYS Lanzador	ICASYS Lanzador
 	App	App
 	Latest	Neueste
 	Released	Veröffentlicht
@@ -262,7 +261,7 @@ month	Dec	Dez.
 	Downloads the new version, replaces this one and opens it again	Lädt die neue Version herunter, ersetzt diese und öffnet sie erneut
 	Couldn't check for updates: {f}	Updates konnten nicht geprüft werden: {f}
 	GitHub repository	GitHub-Repository
-	ArtCraft	ArtCraft
+	ICASYS	ICASYS
 	Update 1 app	1 App aktualisieren
 	Update all ({count})	Alle aktualisieren ({count})
 	⊞  Grid	⊞  Raster
@@ -275,7 +274,7 @@ month	Dec	Dez.
 	Full changelog	Vollständiges Änderungsprotokoll
 	link	Link
 	No apps match	Keine passenden Apps
-	Open ArtCraft Launcher to update.	Öffne ArtCraft Launcher, um zu aktualisieren.
+	Open ICASYS Lanzador to update.	Öffne ICASYS Lanzador, um zu aktualisieren.
 	{name} {v} is available	{name} {v} ist verfügbar
 	{count} updates are available	{count} Updates sind verfügbar
 	These notes weren't fetched (GitHub's request limit was reached). They're on the release page.	Diese Hinweise wurden nicht geladen (das Anfragelimit von GitHub ist erreicht). Sie stehen auf der Release-Seite.
@@ -300,7 +299,7 @@ filter	Installed	Installiert
 
 # Message templates (@msg): toasts from the backend. {placeholders} match any text.
 @msg	Couldn't open {name}: {e}	{name} konnte nicht geöffnet werden: {e}
-@msg	ArtCraft Launcher couldn't start its window on {backend}: {e}	ArtCraft Launcher konnte sein Fenster auf {backend} nicht starten: {e}
+@msg	ICASYS Lanzador couldn't start its window on {backend}: {e}	ICASYS Lanzador konnte sein Fenster auf {backend} nicht starten: {e}
 @msg	Download cancelled	Download abgebrochen
 @msg	{name} updated to {version}	{name} auf {version} aktualisiert
 @msg	{name} installed: {version}	{name} installiert: {version}
@@ -331,7 +330,7 @@ filter	Installed	Installiert
 @id	launcher.notes	Neuigkeiten
 @id	launcher.dismiss	Ausblenden
 @id	settings.open	Einstellungen
-@id	settings.quit	ArtCraft Launcher beenden
+@id	settings.quit	ICASYS Lanzador beenden
 @id	view.grid	Raster
 @id	view.table	Tabelle
 @id	filter.all	Alle
@@ -355,15 +354,14 @@ filter	Installed	Installiert
 @id	linux.preferred_kind	Neue Apps installieren als
 @id	tray.close_to_tray	Beim Schließen des Fensters im Infobereich weiterlaufen
 @id	tray.show_on_current_desktop	Fenster auf dem aktuellen Schreibtisch zeigen
-@id	tray.login_item	ArtCraft Launcher bei der Anmeldung starten
+@id	tray.login_item	ICASYS Lanzador bei der Anmeldung starten
 @id	appearance.theme	Erscheinungsbild
 
 # Tray (menu bar) menu and tooltip
-	Show ArtCraft Launcher	ArtCraft Launcher anzeigen
+	Show ICASYS Lanzador	ICASYS Lanzador anzeigen
 	Check for Updates	Nach Updates suchen
-	Visit getartcraft.com	getartcraft.com besuchen
-	ArtCraft on GitHub	ArtCraft auf GitHub
-	Join the ArtCraft Discord	Dem ArtCraft-Discord beitreten
+	Visit icasys.mx	Visit icasys.mx
+	ICASYS on GitHub	ICASYS on GitHub
 	App details	App-Details
 	More actions for {name}	Weitere Aktionen für {name}
 	Close (Esc)	Schließen (Esc)
@@ -378,7 +376,7 @@ filter	Installed	Installiert
 	Next picture (→)	Nächstes Bild (→)
 	Loading pictures…	Bilder werden geladen…
 	Pictures couldn't be loaded. Reopen this page to try again.	Die Bilder konnten nicht geladen werden. Beim erneuten Öffnen der Seite wird es noch einmal versucht.
-@plural	ArtCraft Launcher · {n} update available|ArtCraft Launcher · {n} updates available	ArtCraft Launcher · {n} Update verfügbar|ArtCraft Launcher · {n} Updates verfügbar
+@plural	ICASYS Lanzador · {n} update available|ICASYS Lanzador · {n} updates available	ICASYS Lanzador · {n} Update verfügbar|ICASYS Lanzador · {n} Updates verfügbar
 
 	Download size: {size}	Downloadgröße: {size}
 	Install folder	Installationsordner
@@ -393,7 +391,7 @@ filter	Installed	Installiert
 @msg	couldn't use install folder {path}: {reason}	Installationsordner {path} konnte nicht verwendet werden: {reason}
 @msg	this release has no AppImage for a custom install folder	diese Veröffentlichung enthält kein AppImage für einen eigenen Installationsordner
 @msg	custom install folders aren't supported on this system	eigene Installationsordner werden auf diesem System nicht unterstützt
-@msg	{path} already exists and wasn't installed by ArtCraft Launcher	{path} existiert bereits und wurde nicht von ArtCraft Launcher installiert
+@msg	{path} already exists and wasn't installed by ICASYS Lanzador	{path} existiert bereits und wurde nicht von ICASYS Lanzador installiert
 @msg	couldn't move {path} to Trash ({reason}). Remove it in Finder instead.	{path} konnte nicht in den Papierkorb verschoben werden ({reason}). Entfernen Sie es stattdessen im Finder.
 	Apps are placed inside this folder.	Apps werden in diesem Ordner abgelegt.
 	Replace what's there?	Vorhandenes ersetzen?
@@ -435,8 +433,8 @@ materialcraft	Combine noises, patterns and filters.	Rauschen, Muster und Filter 
 materialcraft	Live previews	Live-Vorschauen
 materialcraft	Preview materials in 2D and on 3D models.	Materialien in 2D und auf 3D-Modellen anzeigen.
 	Advanced	Erweitert
-	Migrate Flatpak bundles to ArtCraft OCI (experimental)	Flatpak-Bundles zu ArtCraft OCI migrieren (experimentell)
-	On update, switch first party apps when the matching package is available. Otherwise, keep using bundles.	ArtCraft-Apps beim Aktualisieren umstellen, wenn das passende Paket verfügbar ist. Andernfalls weiterhin Bundles verwenden.
+	Migrate Flatpak bundles to OCI (experimental)	Migrate Flatpak bundles to OCI (experimental)
+	On update, switch first party apps when the matching package is available. Otherwise, keep using bundles.	ICASYS-Apps beim Aktualisieren umstellen, wenn das passende Paket verfügbar ist. Andernfalls weiterhin Bundles verwenden.
 	The OCI repository is a preview with GPG verification disabled.	Das OCI-Repository ist eine Vorschau mit deaktivierter GPG-Prüfung.
 anicraft	2D vector animation	2D-Vektoranimation
 anicraft	Vector animation on a timeline you know.	Vektoranimation auf einer vertrauten Zeitleiste.

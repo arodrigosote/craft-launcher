@@ -1,4 +1,4 @@
-//! "Start ArtCraft Launcher when I log in".
+//! "Start ICASYS Lanzador when I log in".
 //!
 //! - macOS: a LaunchAgent in `~/Library/LaunchAgents`.
 //! - Windows: a value under `HKCU\…\CurrentVersion\Run`.
@@ -12,6 +12,9 @@ use std::path::{Path, PathBuf};
 
 #[cfg_attr(windows, allow(dead_code))]
 const ID: &str = "ai.storyteller.artcraft-launcher";
+/// ICASYS: the macOS login agent, apart from ArtCraft Launcher's (which is named after the app id).
+#[cfg_attr(not(target_os = "macos"), allow(dead_code))]
+const AGENT: &str = "mx.icasys.lanzador";
 /// The command-line flag a login start passes.
 pub const HIDDEN_FLAG: &str = "--hidden";
 /// The command the Flatpak exports (`command:` in `packaging/linux/flatpak/*.yml`).
@@ -28,7 +31,7 @@ fn program() -> Result<PathBuf, String> {
 
 #[cfg(target_os = "macos")]
 fn agent() -> Result<PathBuf, String> {
-    Ok(dirs::home_dir().ok_or("no home folder")?.join("Library/LaunchAgents").join(format!("{ID}.plist")))
+    Ok(dirs::home_dir().ok_or("no home folder")?.join("Library/LaunchAgents").join(format!("{AGENT}.plist")))
 }
 
 #[cfg(target_os = "macos")]
@@ -40,7 +43,7 @@ pub fn is_enabled() -> bool {
     #[cfg(target_os = "macos")]
     return agent().is_ok_and(|p| p.exists());
     #[cfg(windows)]
-    return windows_run().and_then(|k| k.get_value::<String, _>("ArtCraft Launcher").ok()).is_some();
+    return windows_run().and_then(|k| k.get_value::<String, _>("ICASYS Lanzador").ok()).is_some();
     #[cfg(not(any(target_os = "macos", windows)))]
     return {
         let flatpak = this_flatpak();
@@ -65,7 +68,7 @@ pub fn set_enabled(on: bool) -> Result<(), String> {
         let args_xml: String = args.iter().map(|a| format!("    <string>{}</string>\n", xml_escape(a))).collect();
         let plist = format!(
             "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">\n\
-             <plist version=\"1.0\">\n<dict>\n  <key>Label</key>\n  <string>{ID}</string>\n  <key>ProgramArguments</key>\n  <array>\n{args_xml}  </array>\n  <key>RunAtLoad</key>\n  <true/>\n</dict>\n</plist>\n"
+             <plist version=\"1.0\">\n<dict>\n  <key>Label</key>\n  <string>{AGENT}</string>\n  <key>ProgramArguments</key>\n  <array>\n{args_xml}  </array>\n  <key>RunAtLoad</key>\n  <true/>\n</dict>\n</plist>\n"
         );
         crate::paths::write_atomic(&path, plist.as_bytes())
     }
@@ -78,9 +81,9 @@ pub fn set_enabled(on: bool) -> Result<(), String> {
             .map_err(|e| format!("couldn't change the startup list ({e})"))?;
         if on {
             let value = format!("\"{}\" {HIDDEN_FLAG}", program()?.display());
-            key.set_value("ArtCraft Launcher", &value).map_err(|e| format!("couldn't change the startup list ({e})"))
+            key.set_value("ICASYS Lanzador", &value).map_err(|e| format!("couldn't change the startup list ({e})"))
         } else {
-            match key.delete_value("ArtCraft Launcher") {
+            match key.delete_value("ICASYS Lanzador") {
                 Ok(()) => Ok(()),
                 Err(e) if e.kind() == std::io::ErrorKind::NotFound => Ok(()),
                 Err(e) => Err(format!("couldn't change the startup list ({e})")),
@@ -223,7 +226,7 @@ fn flatpak_exec(app_id: &str) -> String {
 #[cfg_attr(any(target_os = "macos", windows), allow(dead_code))]
 fn entry_text(exec: &str, extra: &str) -> String {
     format!(
-        "[Desktop Entry]\nType=Application\nName=ArtCraft Launcher\nComment=Install and update the Craft App Suite\nExec={exec} {HIDDEN_FLAG}\nIcon={ID}\nTerminal=false\nX-GNOME-Autostart-enabled=true\n{extra}"
+        "[Desktop Entry]\nType=Application\nName=ArtCraft Launcher\nComment=Install and update the ICASYS apps\nExec={exec} {HIDDEN_FLAG}\nIcon={ID}\nTerminal=false\nX-GNOME-Autostart-enabled=true\n{extra}"
     )
 }
 
@@ -407,7 +410,7 @@ mod tests {
         assert_eq!(
             autostart_entry(Path::new("/usr/bin/artcraft-launcher")).as_deref(),
             Some(
-                "[Desktop Entry]\nType=Application\nName=ArtCraft Launcher\nComment=Install and update the Craft App Suite\nExec=\"/usr/bin/artcraft-launcher\" --hidden\nIcon=ai.storyteller.artcraft-launcher\nTerminal=false\nX-GNOME-Autostart-enabled=true\n"
+                "[Desktop Entry]\nType=Application\nName=ArtCraft Launcher\nComment=Install and update the ICASYS apps\nExec=\"/usr/bin/artcraft-launcher\" --hidden\nIcon=ai.storyteller.artcraft-launcher\nTerminal=false\nX-GNOME-Autostart-enabled=true\n"
             )
         );
     }

@@ -202,7 +202,7 @@ fn complete_catalogs_translate_every_tagline() {
 #[test]
 fn product_names_stay_in_english() {
     for lang in Lang::all() {
-        for name in ["ArtCraft Launcher", "Craft App Suite", "Launcher"] {
+        for name in ["ICASYS Lanzador", "ICASYS Apps", "Launcher"] {
             assert_eq!(tr(lang, name), name, "{}", lang.code());
         }
     }
@@ -314,7 +314,7 @@ fn german_counts_dates_and_messages_work() {
     assert_eq!(trn(Lang::DE, 1, "{n} day ago", "{n} days ago"), "vor 1 Tag");
     assert_eq!(super::tr_ctx(Lang::DE, "month", "Mar"), "März");
     assert_eq!(tr(Lang::DE, "{month} {day}, {year}"), "{day}. {month} {year}");
-    assert_eq!(message(Lang::DE, "PhotoCraft updated to 0.5.0"), "PhotoCraft auf 0.5.0 aktualisiert");
+    assert_eq!(message(Lang::DE, "ICASYS Foto updated to 0.5.0"), "ICASYS Foto auf 0.5.0 aktualisiert");
     assert_eq!(tr(Lang::DE, "Untranslated diagnostic"), "Untranslated diagnostic");
 }
 
@@ -332,7 +332,7 @@ fn hungarian_locales_and_plurals_work() {
     assert_eq!(trn(Lang::HU, 1, "{n} day ago", "{n} days ago"), "1 napja");
     assert_eq!(super::tr_ctx(Lang::HU, "month", "Mar"), "márc.");
     assert_eq!(tr(Lang::HU, "{month} {day}, {year}"), "{year}. {month} {day}.");
-    assert_eq!(message(Lang::HU, "PhotoCraft updated to 0.5.0"), "PhotoCraft frissítve. Verzió: 0.5.0");
+    assert_eq!(message(Lang::HU, "ICASYS Foto updated to 0.5.0"), "ICASYS Foto frissítve. Verzió: 0.5.0");
     assert_eq!(tr(Lang::HU, "Untranslated diagnostic"), "Untranslated diagnostic");
 }
 
@@ -360,7 +360,7 @@ fn spanish_locales_and_plurals_work() {
     assert_eq!(trn(Lang::ES, 1, "{n} app", "{n} apps"), "1 aplicación");
     assert_eq!(trn(Lang::ES, 3, "{n} day ago", "{n} days ago"), "hace 3 días");
     assert_eq!(tr(Lang::ES, "{month} {day}, {year}"), "{day} {month} {year}");
-    assert_eq!(message(Lang::ES, "PhotoCraft updated to 0.5.0"), "PhotoCraft actualizada a 0.5.0");
+    assert_eq!(message(Lang::ES, "ICASYS Foto updated to 0.5.0"), "ICASYS Foto actualizada a 0.5.0");
 }
 
 #[test]
@@ -395,7 +395,7 @@ fn chinese_counts_and_english_fallback_work() {
     }
     assert_eq!(trn(Lang::ZH_CN, 2, "{n} unknown item", "{n} unknown items"), "2 unknown items");
     assert_eq!(tr(Lang::ZH_CN, "Untranslated diagnostic"), "Untranslated diagnostic");
-    assert_eq!(message(Lang::ZH_CN, "PhotoCraft updated to 0.5.0"), "PhotoCraft 已更新至 0.5.0");
+    assert_eq!(message(Lang::ZH_CN, "ICASYS Foto updated to 0.5.0"), "ICASYS Foto 已更新至 0.5.0");
 }
 
 #[test]
@@ -418,7 +418,7 @@ fn traditional_chinese_locales_and_counts_work() {
     assert_eq!(tr(Lang::ZH_TW, "Uninstall…"), "解除安裝…");
     // The product's "Launcher" tag stays in English (AGENTS.md).
     assert_eq!(tr(Lang::ZH_TW, "Launcher"), "Launcher");
-    assert_eq!(message(Lang::ZH_TW, "PhotoCraft updated to 0.5.0"), "PhotoCraft 已更新至 0.5.0");
+    assert_eq!(message(Lang::ZH_TW, "ICASYS Foto updated to 0.5.0"), "ICASYS Foto 已更新至 0.5.0");
 }
 
 #[test]
@@ -436,7 +436,7 @@ fn japanese_locales_and_counts_work() {
     assert_eq!(tr(Lang::JA, "Untranslated diagnostic"), "Untranslated diagnostic");
     assert_eq!(super::tr_ctx(Lang::JA, "month", "Mar"), "3月");
     assert_eq!(tr(Lang::JA, "{month} {day}, {year}"), "{year}年{month}{day}日");
-    assert_eq!(message(Lang::JA, "PhotoCraft updated to 0.5.0"), "PhotoCraft を 0.5.0 に更新しました");
+    assert_eq!(message(Lang::JA, "ICASYS Foto updated to 0.5.0"), "ICASYS Foto を 0.5.0 に更新しました");
 }
 
 #[test]
@@ -454,7 +454,7 @@ fn georgian_locales_and_counts_work() {
     assert_eq!(tr(Lang::KA, "Untranslated diagnostic"), "Untranslated diagnostic");
     assert_eq!(super::tr_ctx(Lang::KA, "month", "Mar"), "მარ");
     assert_eq!(tr(Lang::KA, "{month} {day}, {year}"), "{day} {month}, {year}");
-    assert_eq!(message(Lang::KA, "PhotoCraft updated to 0.5.0"), "PhotoCraft განახლდა ვერსიამდე 0.5.0");
+    assert_eq!(message(Lang::KA, "ICASYS Foto updated to 0.5.0"), "ICASYS Foto განახლდა ვერსიამდე 0.5.0");
     // Georgian has no letter case: no Mtavruli (U+1C90–U+1CBF) in the interface.
     assert!(!Lang::KA.0.source.chars().any(|c| ('\u{1c90}'..='\u{1cbf}').contains(&c)));
 }
@@ -620,10 +620,10 @@ fn message_templates_match_real_messages() {
          @msg\t{a}{b}\tnever\n",
     );
     assert_eq!(cat.message("Download cancelled").as_deref(), Some("Скачивание отменено"));
-    assert_eq!(cat.message("Couldn't open PhotoCraft: no such file: x").as_deref(), Some("Не удалось открыть PhotoCraft: no such file: x"));
-    assert_eq!(cat.message("PhotoCraft updated to 0.5.0").as_deref(), Some("PhotoCraft обновлено до 0.5.0"));
+    assert_eq!(cat.message("Couldn't open ICASYS Foto: no such file: x").as_deref(), Some("Не удалось открыть ICASYS Foto: no such file: x"));
+    assert_eq!(cat.message("ICASYS Foto updated to 0.5.0").as_deref(), Some("ICASYS Foto обновлено до 0.5.0"));
     // The template that spells out more of the message wins.
-    assert_eq!(cat.message("PhotoCraft updated to 0.5.0 (no checksum)").as_deref(), Some("PhotoCraft обновлено до 0.5.0 (без суммы)"));
+    assert_eq!(cat.message("ICASYS Foto updated to 0.5.0 (no checksum)").as_deref(), Some("ICASYS Foto обновлено до 0.5.0 (без суммы)"));
     // Placeholders never match nothing, and unknown messages aren't touched.
     assert_eq!(cat.message("Couldn't open : x"), None);
     assert_eq!(cat.message("Something else"), None);

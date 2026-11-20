@@ -214,7 +214,7 @@ fn strip_stem_prefix<'a>(base: &'a str, stem: &str, sep: char) -> Option<&'a str
     }
 }
 
-/// Reads `<stem>-<version>-<os>-<arch>[-portable].<ext>` or Studio's `<Stem>_<version>_<arch>[_<locale>].<ext>`;
+/// Reads `<stem>-<version>-<os>-<arch>[-portable].<ext>` or Studio's `<Stem>_<version>_<arch>[_<locale>].<ext>`, or ICASYS's Debian `<stem>_<version>_<amd64|arm64>.deb`;
 /// `None` for checksums, zsync files, CLI and web bundles, or anything else.
 pub fn parse_asset_name(name: &str, stems: &[&str]) -> Option<AssetName> {
     const KINDS: [PackageKind; 9] = [
@@ -253,6 +253,8 @@ pub fn parse_asset_name(name: &str, stems: &[&str]) -> Option<AssetName> {
                 (PackageKind::Msi | PackageKind::PortableZip, "x86_64" | "x64") => Some("windows-x64".to_string()),
                 (PackageKind::Msi | PackageKind::PortableZip, "x86") => Some("windows-x86".to_string()),
                 (PackageKind::Msi | PackageKind::PortableZip, "arm64" | "aarch64") => Some("windows-arm64".to_string()),
+                (PackageKind::Deb, "amd64" | "x86_64") => Some("linux-x86_64".to_string()),
+                (PackageKind::Deb, "arm64" | "aarch64") => Some("linux-aarch64".to_string()),
                 _ => None,
             };
             if let Some(token) = token {
@@ -308,7 +310,7 @@ mod tests {
     #[test]
     fn macos_prefers_the_published_universal_build() {
         // PhotoCraft v0.9.0's GitHub metadata, trimmed to its desktop DMG.
-        let mut r = crate::release::parse_github_release(include_str!("../tests/fixtures/photocraft-release.json"), "storytold/photocraft").unwrap();
+        let mut r = crate::release::parse_github_release(include_str!("../tests/fixtures/photocraft-release.json"), "arodrigosote/photocraft").unwrap();
         // Split builds must not outrank the published universal DMG, even when listed first.
         r.assets.splice(0..0, release(&["photocraft-0.9.0-macos-arm64.dmg", "photocraft-0.9.0-macos-x86_64.dmg"]).assets);
         for arch in [Arch::X64, Arch::Arm64] {
@@ -321,7 +323,7 @@ mod tests {
     #[test]
     fn texturecraft_selects_published_desktop_assets() {
         let release =
-            crate::release::parse_github_release(include_str!("../tests/fixtures/texturecraft-release.json"), "storytold/texturecraft").unwrap();
+            crate::release::parse_github_release(include_str!("../tests/fixtures/texturecraft-release.json"), "arodrigosote/texturecraft").unwrap();
         for (os, kind, expected) in [
             (Os::Windows, PackageKind::Msi, "texturecraft-0.1.0-windows-x64.msi"),
             (Os::MacOs, PackageKind::Dmg, "texturecraft-0.1.0-macos-universal.dmg"),
@@ -358,7 +360,7 @@ mod tests {
     #[test]
     fn freebsd_picks_the_tarball_for_the_processor() {
         // SoundCraft v0.10.0's GitHub metadata, trimmed to its FreeBSD tarballs.
-        let r = crate::release::parse_github_release(include_str!("../tests/fixtures/soundcraft-release.json"), "storytold/soundcraft").unwrap();
+        let r = crate::release::parse_github_release(include_str!("../tests/fixtures/soundcraft-release.json"), "arodrigosote/soundcraft").unwrap();
         let pick = |arch| {
             let platform = Platform { os: Os::FreeBsd, arch };
             pick_asset(&r, &["soundcraft"], platform, platform.default_kinds()).map(|(a, k)| (a.name.as_str(), k))
@@ -405,6 +407,22 @@ mod tests {
         );
         for arch in [Arch::X86, Arch::Riscv64] {
             assert_eq!(pick_asset(&r, &["photocraft"], Platform { os: Os::MacOs, arch }, &[PackageKind::Dmg]), None);
+        }
+    }
+
+    /// ICASYS assets: `icasys-<slug>-<ver>-<os>-<arch>.<ext>` and Debian's `icasys-<slug>_<ver>-icasys<n>_<arch>.deb`.
+    #[test]
+    fn reads_icasys_asset_names() {
+        let stems = ["photocraft", "icasys-foto"];
+        let n = |name: &str| parse_asset_name(name, &stems).map(|a| (a.stem, a.version, a.token, a.kind));
+        let s = |a: &str, b: &str, c: &str, k| Some((a.to_string(), b.to_string(), c.to_string(), k));
+        assert_eq!(n("icasys-foto-0.23.1-windows-x64.msi"), s("icasys-foto", "0.23.1", "windows-x64", PackageKind::Msi));
+        assert_eq!(n("icasys-foto-0.23.1-macos-universal.dmg"), s("icasys-foto", "0.23.1", "macos-universal", PackageKind::Dmg));
+        assert_eq!(n("icasys-foto_0.23.1-icasys1_amd64.deb"), s("icasys-foto", "0.23.1-icasys1", "linux-x86_64", PackageKind::Deb));
+        assert_eq!(n("icasys-foto_0.23.1-icasys2_arm64.deb"), s("icasys-foto", "0.23.1-icasys2", "linux-aarch64", PackageKind::Deb));
+        assert_eq!(crate::version::parse("0.23.1-icasys1"), Some(crate::version::Version::new(0, 23, 1)));
+        for other in ["SHA256SUMS.txt", "manifest.json", "icasys-foto_0.23.1-icasys1_i386.deb", "icasys-cad-0.20.1-windows-x64.msi"] {
+            assert_eq!(n(other), None, "{other}");
         }
     }
 

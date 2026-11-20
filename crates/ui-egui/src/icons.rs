@@ -49,18 +49,18 @@ fn desaturate(pixels: &mut [u8]) {
     }
 }
 
-/// The ArtCraft wordmark, as supplied: dark ink for light backgrounds, white for dark ones.
-/// An ArtCraft trademark, not covered by the MIT/Apache license (`docs/brand/LICENSE-brand.txt`).
+/// The ICASYS wordmark (a PNG: the SVG renderer draws no embedded bitmaps): dark ink for light backgrounds,
+/// white for dark ones. An ICASYS trademark, not covered by the MIT/Apache license.
 pub fn artcraft_logo(dark_background: bool) -> ImageSource<'static> {
     if dark_background {
-        egui::include_image!("../../../docs/brand/artcraft-logo-white.svg")
+        egui::include_image!("../../../docs/brand/icasys-logo-white.png")
     } else {
-        egui::include_image!("../../../docs/brand/artcraft-logo.svg")
+        egui::include_image!("../../../docs/brand/icasys-logo.png")
     }
 }
 
-/// The ArtCraft wordmark's width / height (its SVG view box: 1038.05 × 108).
-pub const ARTCRAFT_LOGO_ASPECT: f32 = 1038.05 / 108.0;
+/// The ICASYS wordmark's width / height (docs/brand/icasys-logo.png: 240 × 44).
+pub const ARTCRAFT_LOGO_ASPECT: f32 = 240.0 / 44.0;
 
 /// A social service's logo (Simple Icons, white, for tinting), by its name in `catalog::SOCIAL`.
 pub fn social(service: &str) -> Option<ImageSource<'static>> {
@@ -70,14 +70,13 @@ pub fn social(service: &str) -> Option<ImageSource<'static>> {
         "TikTok" => egui::include_image!("../../../assets/social/tiktok.svg"),
         "Instagram" => egui::include_image!("../../../assets/social/instagram.svg"),
         "GitHub" => egui::include_image!("../../../assets/social/github.svg"),
-        "Discord" => egui::include_image!("../../../assets/social/discord.svg"),
         "Website" => egui::include_image!("../../../assets/social/globe.svg"),
         "LinkedIn" => egui::include_image!("../../../assets/social/linkedin.svg"),
         _ => return None,
     })
 }
 
-/// The ArtCraft "A" mark in blue, as supplied: the launcher's app icon and getartcraft.com's favicon.
+/// The ICASYS isotype (docs/brand/artcraft-mark.svg, rewritten by icasys-brand): the Lanzador's app icon.
 pub fn artcraft_mark() -> ImageSource<'static> {
     egui::include_image!("../../../docs/brand/artcraft-mark.svg")
 }

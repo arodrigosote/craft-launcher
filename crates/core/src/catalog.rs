@@ -69,7 +69,7 @@ impl CraftApp {
 
     /// The app's website: its page on getartcraft.com, or a community app's own site.
     pub fn website(&self) -> String {
-        self.site.map_or_else(|| format!("https://getartcraft.com/apps/{}", self.id), str::to_string)
+        self.site.map_or_else(|| format!("https://icasys.mx/?app={}", self.id), str::to_string)
     }
 
     /// Whether the launcher installs this app from a `kind` package.
@@ -137,7 +137,7 @@ const fn app(
         former_names: &[],
         mac_bundle_name: None,
         kind: AppKind::Official,
-        publisher: "ArtCraft",
+        publisher: "ICASYS",
         msi_publisher: None,
         bundle: None,
         former_bundles: &[],
@@ -153,40 +153,41 @@ include!(concat!(env!("OUT_DIR"), "/catalog.rs"));
 /// Machines LLC): the macOS side of the Windows publisher check.
 pub const ARTCRAFT_TEAM_ID: &str = "DJ6XS33FX8";
 
-/// ArtCraft's website.
-pub const WEBSITE_URL: &str = "https://getartcraft.com";
-/// The GitHub account every official Craft App's repository lives under. The release feed can
-/// only move an app within it; a community app installs from its own repo, pinned in [`SUITE`].
-pub const GITHUB_OWNER: &str = "storytold";
-/// ArtCraft on GitHub: every Craft App's source.
-pub const GITHUB_URL: &str = "https://github.com/storytold";
-/// ArtCraft's social accounts: (service, URL). Shown as small icons, less prominent than Discord.
-pub const SOCIAL: [(&str, &str); 5] = [
-    ("X", "https://x.com/get_artcraft"),
-    ("Instagram", "https://www.instagram.com/officialartcraftstudios"),
-    ("LinkedIn", "https://www.linkedin.com/company/artcraft-ai"),
-    ("YouTube", "https://www.youtube.com/@OfficialArtcraftStudios"),
-    ("TikTok", "https://www.tiktok.com/@artcraft.studios"),
-];
+/// ICASYS's website (icasys-brand/apps.json `site`).
+pub const WEBSITE_URL: &str = "https://icasys.mx";
+/// The GitHub account of every ICASYS edition's repository (the forks; icasys-brand/apps.json `owner`). The release
+/// feed, if one is configured (feed::FEED_URL), can only move an app within it.
+pub const GITHUB_OWNER: &str = "arodrigosote";
+/// ICASYS on GitHub: the source of every edition.
+pub const GITHUB_URL: &str = "https://github.com/arodrigosote";
+/// Social accounts shown as small icons: none for ICASYS (its website is the one link).
+pub const SOCIAL: [(&str, &str); 0] = [];
 
-/// The ArtCraft community on Discord.
-pub const DISCORD_URL: &str = "https://discord.gg/artcraft";
-/// Deep link into the Discord application for the ArtCraft server invite.
-pub const DISCORD_APP_URL: &str = "discord://-/invite/artcraft";
+/// ICASYS has no Discord: what were the community links lead to its website.
+pub const DISCORD_URL: &str = "https://icasys.mx";
+/// See [`DISCORD_URL`].
+pub const DISCORD_APP_URL: &str = "https://icasys.mx";
 
-/// ArtCraft Launcher itself, described like a Craft App so it can update itself with the same
-/// machinery (asset names `artcraft-launcher-<ver>-…`, bundle id `ai.storyteller.artcraft-launcher`,
-/// `ArtCraft Launcher.app`). Not part of [`SUITE`].
-pub const LAUNCHER: CraftApp = app(
-    "artcraft-launcher",
-    "ArtCraft Launcher",
-    "Installs and updates the Craft App Suite",
-    [[0x0b, 0x0b, 0x0c], [0x0b, 0x0b, 0x0c], [0xf2, 0xf1, 0xee]],
-    "storytold/craft-launcher",
-);
+/// ICASYS Lanzador itself (icasys-brand/apps.json), described like an app so it can say when a newer Lanzador is out:
+/// asset names `icasys-lanzador-<ver>-…`, MSI publisher ICASYS. It never replaces itself (self_update::current is
+/// `None`): the newer release is offered as a link. Not part of [`SUITE`].
+pub const LAUNCHER: CraftApp = CraftApp {
+    former_ids: &["icasys-lanzador"],
+    mac_bundle_name: Some("ICASYS Lanzador"),
+    msi_publisher: Some("ICASYS"),
+    site: Some("https://icasys.mx"),
+    mac_team: None,
+    ..app(
+        "artcraft-launcher",
+        "ICASYS Lanzador",
+        "Installs and updates the ICASYS apps",
+        [[0x01, 0x4b, 0xa0], [0x01, 0x4b, 0xa0], [0x78, 0xaa, 0xf0]],
+        "arodrigosote/craft-launcher",
+    )
+};
 
 /// The launcher's own repo, checked so it can say when a newer launcher is out.
-pub const LAUNCHER_REPO: &str = "storytold/craft-launcher";
+pub const LAUNCHER_REPO: &str = "arodrigosote/craft-launcher";
 /// The launcher's own asset stem.
 pub const LAUNCHER_ID: &str = "artcraft-launcher";
 
@@ -197,26 +198,22 @@ pub fn app_icon_png(id: &str) -> Option<&'static [u8]> {
         return Some(icon);
     }
     Some(match id {
-        "artcraft" => include_bytes!("../../../assets/app-icons/artcraft.png"),
         "photocraft" => include_bytes!("../../../assets/app-icons/photocraft.png"),
-        "vectorcraft" => include_bytes!("../../../assets/app-icons/vectorcraft.png"),
-        "filmcraft" => include_bytes!("../../../assets/app-icons/filmcraft.png"),
         "lightcraft" => include_bytes!("../../../assets/app-icons/lightcraft.png"),
-        "pdfcraft" => include_bytes!("../../../assets/app-icons/pdfcraft.png"),
-        "effectcraft" => include_bytes!("../../../assets/app-icons/effectcraft.png"),
-        "anicraft" => include_bytes!("../../../assets/app-icons/anicraft.png"),
-        "designcraft" => include_bytes!("../../../assets/app-icons/designcraft.png"),
+        "filmcraft" => include_bytes!("../../../assets/app-icons/filmcraft.png"),
         "wordcraft" => include_bytes!("../../../assets/app-icons/wordcraft.png"),
-        "deckcraft" => include_bytes!("../../../assets/app-icons/deckcraft.png"),
         "gridcraft" => include_bytes!("../../../assets/app-icons/gridcraft.png"),
-        "texturecraft" => include_bytes!("../../../assets/app-icons/texturecraft.png"),
-        "materialcraft" => include_bytes!("../../../assets/app-icons/materialcraft.png"),
-        "craft-anything" => include_bytes!("../../../assets/app-icons/craft-anything.png"),
-        "solidcraft" => include_bytes!("../../../assets/app-icons/solidcraft.png"),
-        "mailcraft" => include_bytes!("../../../assets/app-icons/mailcraft.png"),
+        "pdfcraft" => include_bytes!("../../../assets/app-icons/pdfcraft.png"),
+        "vectorcraft" => include_bytes!("../../../assets/app-icons/vectorcraft.png"),
+        "deckcraft" => include_bytes!("../../../assets/app-icons/deckcraft.png"),
         "cadcraft" => include_bytes!("../../../assets/app-icons/cadcraft.png"),
         "soundcraft" => include_bytes!("../../../assets/app-icons/soundcraft.png"),
+        "effectcraft" => include_bytes!("../../../assets/app-icons/effectcraft.png"),
+        "anicraft" => include_bytes!("../../../assets/app-icons/anicraft.png"),
         "figcraft" => include_bytes!("../../../assets/app-icons/figcraft.png"),
+        "designcraft" => include_bytes!("../../../assets/app-icons/designcraft.png"),
+        "materialcraft" => include_bytes!("../../../assets/app-icons/materialcraft.png"),
+        "texturecraft" => include_bytes!("../../../assets/app-icons/texturecraft.png"),
         _ => return None,
     })
 }
@@ -225,6 +222,26 @@ pub fn app_icon_png(id: &str) -> Option<&'static [u8]> {
 mod tests {
     use super::*;
 
+    /// icasys-brand/apps.json: (id, ICASYS name, fork, ICASYS asset stem) of every edition, in catalog order.
+    const ICASYS: [(&str, &str, &str, &str); 16] = [
+        ("photocraft", "ICASYS Foto", "arodrigosote/photocraft", "icasys-foto"),
+        ("lightcraft", "ICASYS Revelado", "arodrigosote/lightcraft", "icasys-revelado"),
+        ("filmcraft", "ICASYS Video", "arodrigosote/filmcraft", "icasys-video"),
+        ("wordcraft", "ICASYS Documentos", "arodrigosote/wordcraft", "icasys-documentos"),
+        ("gridcraft", "ICASYS Hojas", "arodrigosote/gridcraft", "icasys-hojas"),
+        ("pdfcraft", "ICASYS PDF", "arodrigosote/pdfcraft", "icasys-pdf"),
+        ("vectorcraft", "ICASYS Vectores", "arodrigosote/vectorcraft", "icasys-vectores"),
+        ("deckcraft", "ICASYS Presentaciones", "arodrigosote/deckcraft", "icasys-presentaciones"),
+        ("cadcraft", "ICASYS CAD", "arodrigosote/cadcraft", "icasys-cad"),
+        ("soundcraft", "ICASYS Audio", "arodrigosote/soundcraft", "icasys-audio"),
+        ("effectcraft", "ICASYS Efectos", "arodrigosote/effectcraft", "icasys-efectos"),
+        ("anicraft", "ICASYS Animación", "arodrigosote/anicraft", "icasys-animacion"),
+        ("figcraft", "ICASYS Interfaces", "arodrigosote/figcraft", "icasys-interfaces"),
+        ("designcraft", "ICASYS Maquetación", "arodrigosote/designcraft", "icasys-maquetacion"),
+        ("materialcraft", "ICASYS Materiales", "arodrigosote/materialcraft", "icasys-materiales"),
+        ("texturecraft", "ICASYS Texturas", "arodrigosote/texturecraft", "icasys-texturas"),
+    ];
+
     #[test]
     fn every_app_has_its_icon() {
         for app in &SUITE {
@@ -232,128 +249,48 @@ mod tests {
             assert!(png.starts_with(b"\x89PNG\r\n\x1a\n"), "{} icon isn't a PNG", app.id);
         }
         assert!(app_icon_png("notacraft").is_none());
+        assert!(app_icon_png("artcraft").is_none());
     }
 
-    /// Every catalog entry must have a distinct lookup key.
+    /// The catalog is the ICASYS editions, from the ICASYS forks, under their ICASYS names and asset stems.
     #[test]
-    fn suite_has_nineteen_apps_with_unique_ids() {
-        assert_eq!(SUITE.len(), 19);
-        let mut ids: Vec<_> = SUITE.iter().map(|a| a.id).collect();
-        ids.sort_unstable();
-        ids.dedup();
-        assert_eq!(ids.len(), SUITE.len());
-        for a in &SUITE {
-            // `Craft Anything` is `craft-anything`.
-            assert_eq!(a.name.to_lowercase().replace(' ', "-"), a.id);
-            match a.kind {
-                AppKind::Official => assert_eq!(a.repo, format!("storytold/{}", a.id)),
-                AppKind::Community => assert!(!a.repo.starts_with("storytold/"), "{} is community", a.id),
-            }
+    fn the_catalog_is_the_icasys_editions() {
+        assert_eq!(SUITE.len(), ICASYS.len());
+        for (a, (id, name, repo, stem)) in SUITE.iter().zip(ICASYS) {
+            assert_eq!((a.id, a.name, a.repo), (id, name, repo));
+            assert_eq!(a.stems().collect::<Vec<_>>(), [id, stem]);
+            assert_eq!(a.names().collect::<Vec<_>>(), [name], "an upstream install is never taken for the ICASYS edition");
+            assert_eq!((a.kind, a.publisher, a.msi_publisher), (AppKind::Official, "ICASYS", Some("ICASYS")));
+            assert_eq!(a.mac_bundle_names().collect::<Vec<_>>(), [name]);
+            assert_eq!(a.bundle_id(), format!("ai.storyteller.{id}"));
+            assert_eq!(a.website(), WEBSITE_URL);
+            assert!(a.repo.starts_with(&format!("{GITHUB_OWNER}/")));
+            // macOS: no Developer ID team yet, so an installed copy is opened and nothing is installed.
+            assert_eq!(a.mac_team, None);
+            assert!(!a.installs(crate::PackageKind::Dmg));
+            assert!(a.installs(crate::PackageKind::Msi) && a.installs(crate::PackageKind::Deb));
+            assert_eq!(CraftApp::by_id(id), Some(a));
+        }
+        for gone in ["artcraft", "craft-anything", "solidcraft", "mailcraft", LAUNCHER_ID] {
+            assert!(CraftApp::by_id(gone).is_none(), "{gone}");
         }
     }
 
     #[test]
-    fn solidcraft_is_a_community_app_with_its_own_bundle_id() {
-        let sc = CraftApp::by_id("solidcraft").unwrap();
-        assert_eq!(sc.kind, AppKind::Community);
-        assert_eq!(sc.repo, "tangency-labs/solidcraft");
-        assert_eq!(sc.bundle_id(), "io.tangencylabs.solidcraft");
-        assert_eq!(sc.bundle_ids().collect::<Vec<_>>(), ["io.tangencylabs.solidcraft", "ai.storyteller.solidcraft", "ai.storyteller.solvecraft"]);
-        assert_eq!(CraftApp::by_id("gridcraft").unwrap().bundle_id(), "ai.storyteller.gridcraft");
-        assert_eq!(CraftApp::by_id("gridcraft").unwrap().kind, AppKind::Official);
-        assert_eq!(sc.website(), "https://solidcraft.io");
-        assert!(sc.installs(crate::PackageKind::Dmg) && sc.installs(crate::PackageKind::Msi) && sc.installs(crate::PackageKind::Flatpak));
-        assert_eq!(sc.mac_team, Some("G5QA5U5X2S"));
-        assert_eq!(CraftApp::by_id("gridcraft").unwrap().mac_team, Some(ARTCRAFT_TEAM_ID));
+    fn the_launcher_is_icasys_lanzador() {
+        assert_eq!((LAUNCHER.id, LAUNCHER.name, LAUNCHER.repo), (LAUNCHER_ID, "ICASYS Lanzador", LAUNCHER_REPO));
+        assert_eq!(LAUNCHER_REPO, "arodrigosote/craft-launcher");
+        assert_eq!(LAUNCHER.stems().collect::<Vec<_>>(), [LAUNCHER_ID, "icasys-lanzador"]);
+        assert_eq!((LAUNCHER.publisher, LAUNCHER.msi_publisher, LAUNCHER.mac_team), ("ICASYS", Some("ICASYS"), None));
     }
 
     #[test]
-    fn mailcraft_is_a_community_app_not_installed_on_mac() {
-        let mc = CraftApp::by_id("mailcraft").unwrap();
-        assert_eq!(mc.kind, AppKind::Community);
-        assert_eq!(mc.repo, "UCS-Care-Group/mailcraft");
-        assert_eq!(mc.bundle_id(), "io.github.billsecond.mailcraft");
-        assert_eq!(mc.website(), "https://mailcraft.work");
-        assert!(!mc.installs(crate::PackageKind::Dmg));
-        assert!(mc.installs(crate::PackageKind::Msi) && mc.installs(crate::PackageKind::Flatpak));
-    }
-
-    #[test]
-    fn texturecraft_is_an_official_app() {
-        let app = CraftApp::by_id("texturecraft").unwrap();
-        assert_eq!(app.kind, AppKind::Official);
-        assert_eq!(app.repo, "storytold/texturecraft");
-        assert_eq!(app.bundle_id(), "ai.storyteller.texturecraft");
-        assert_eq!(app.website(), "https://getartcraft.com/apps/texturecraft");
-        assert_eq!(app.mac_team, Some(ARTCRAFT_TEAM_ID));
-    }
-
-    #[test]
-    fn materialcraft_is_an_official_app() {
-        let app = CraftApp::by_id("materialcraft").unwrap();
-        assert_eq!(app.kind, AppKind::Official);
-        assert_eq!(app.repo, "storytold/materialcraft");
-        assert_eq!(app.bundle_id(), "ai.storyteller.materialcraft");
-        assert_eq!(app.website(), "https://github.com/storytold/materialcraft");
-        assert_eq!(app.mac_team, Some(ARTCRAFT_TEAM_ID));
-    }
-
-    #[test]
-    fn anicraft_is_an_official_app() {
-        let app = CraftApp::by_id("anicraft").expect("anicraft");
-        assert_eq!(
-            (app.kind, app.repo, app.bundle_id(), app.mac_team),
-            (AppKind::Official, "storytold/anicraft", "ai.storyteller.anicraft".into(), Some(ARTCRAFT_TEAM_ID))
-        );
-        assert_eq!(app.website(), "https://github.com/storytold/anicraft");
-    }
-
-    #[test]
-    fn craft_anything_is_an_official_app() {
-        let ca = CraftApp::by_id("craft-anything").unwrap();
-        assert_eq!(ca.kind, AppKind::Official);
-        assert_eq!(ca.repo, "storytold/craft-anything");
-        assert_eq!(ca.bundle_id(), "ai.storyteller.craft-anything");
-        assert_eq!(ca.website(), "https://getartcraft.com/apps/craft-anything");
-        assert_eq!(ca.mac_team, Some(ARTCRAFT_TEAM_ID));
-    }
-
-    #[test]
-    fn pdfcraft_also_answers_to_printcraft() {
-        let pdf = CraftApp::by_id("pdfcraft").unwrap();
-        assert_eq!(pdf.stems().collect::<Vec<_>>(), ["pdfcraft", "printcraft"]);
-        assert_eq!(pdf.names().collect::<Vec<_>>(), ["PdfCraft", "PrintCraft"]);
-        assert_eq!(pdf.website(), "https://getartcraft.com/apps/pdfcraft");
-        assert_eq!(CraftApp::by_id("wordcraft").unwrap().website(), "https://getartcraft.com/apps/wordcraft");
-    }
-
-    /// Apps can specify custom macOS bundle names and platform support.
-    #[test]
-    fn mac_bundle_names_and_platform_support() {
-        let photo = CraftApp::by_id("photocraft").unwrap();
-        assert_eq!(photo.mac_bundle_name(), "PhotoCraft");
-        assert_eq!(photo.mac_bundle_names().collect::<Vec<_>>(), ["PhotoCraft"]);
-        assert!(photo.runs_on(crate::Os::FreeBsd));
-        assert!(photo.runs_on(crate::Os::Linux));
-        assert!(photo.runs_on(crate::Os::MacOs));
-        assert!(photo.runs_on(crate::Os::Windows));
-
-        let custom = CraftApp {
-            former_names: &["ArtCraft"],
-            mac_bundle_name: Some("ArtCraft"),
-            ..app(
-                "artcraft",
-                "ArtCraft Studio",
-                "AI image and video creation",
-                [[47, 123, 245], [26, 91, 196], [127, 176, 255]],
-                "storytold/artcraft",
-            )
-        };
-        assert_eq!(custom.mac_bundle_name(), "ArtCraft");
-        assert_eq!(custom.mac_bundle_names().collect::<Vec<_>>(), ["ArtCraft", "ArtCraft Studio"]);
-        assert!(!custom.runs_on(crate::Os::FreeBsd));
-        assert!(custom.runs_on(crate::Os::Linux));
-        assert!(custom.runs_on(crate::Os::MacOs));
-        assert!(custom.runs_on(crate::Os::Windows));
+    fn links_lead_to_icasys() {
+        assert_eq!(GITHUB_URL, format!("https://github.com/{GITHUB_OWNER}"));
+        assert!(SOCIAL.is_empty());
+        for url in [WEBSITE_URL, GITHUB_URL, DISCORD_URL, DISCORD_APP_URL] {
+            assert!(crate::release::safe_web_link(url), "{url}");
+            assert!(!url.contains("artcraft") && !url.contains("storytold") && !url.contains("discord"), "{url}");
+        }
     }
 }

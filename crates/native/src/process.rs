@@ -228,7 +228,8 @@ pub fn is_discord_installed() -> bool {
 /// The URL to use for Discord links: deep-links to the app if a handler is registered,
 /// else the web invite. Non-blocking (detection runs in the background).
 pub fn discord_url() -> &'static str {
-    if is_discord_installed() { artcraft_launcher_core::catalog::DISCORD_APP_URL } else { artcraft_launcher_core::catalog::DISCORD_URL }
+    // ICASYS: no Discord; the community link is the ICASYS website.
+    artcraft_launcher_core::catalog::DISCORD_URL
 }
 
 #[cfg(windows)]

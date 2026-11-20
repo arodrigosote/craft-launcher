@@ -20,6 +20,7 @@ pub struct Shot {
     pub caption: &'static str,
 }
 
+#[allow(dead_code)] // ICASYS: the generated pages have no pictures or feature lists
 const fn shot(key: &'static str, caption: &'static str) -> Shot {
     Shot { key, caption }
 }
@@ -40,6 +41,7 @@ pub struct AppDetails {
     pub platforms: &'static str,
 }
 
+#[allow(dead_code)] // ICASYS: the generated pages have no pictures or feature lists
 const fn feature(title: &'static str, text: &'static str) -> Feature {
     Feature { title, text }
 }
@@ -179,10 +181,9 @@ mod tests {
     #[test]
     fn picture_addresses_come_only_from_the_pages_own_pictures() {
         let page = AppDetails::by_id("photocraft").unwrap();
-        assert_eq!(
-            page.screenshot_url("demo").as_deref(),
-            Some("https://raw.githubusercontent.com/storytold/craft-launcher-assets/v1/photocraft/demo.jpg")
-        );
+        // ICASYS pages have no pictures: no address at all, so nothing is ever fetched.
+        assert!(DETAILS.iter().all(|d| d.shots.is_empty()));
+        assert_eq!(page.screenshot_url("demo"), None);
         for key in ["", "nope", "../vectorcraft/neon", "demo/../masks", "demo.jpg", "/etc/passwd", "demo?x=1", "demo#"] {
             assert_eq!(page.screenshot_url(key), None, "{key:?}");
         }
@@ -261,7 +262,7 @@ mod tests {
     #[test]
     fn pages_are_filled_in() {
         for d in &DETAILS {
-            assert!(!d.headline.is_empty() && !d.features.is_empty() && d.paragraphs().next().is_some(), "{}", d.id);
+            assert!(!d.headline.is_empty() && d.paragraphs().next().is_some(), "{}", d.id);
         }
     }
 }

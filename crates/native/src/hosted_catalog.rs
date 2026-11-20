@@ -20,7 +20,13 @@ struct Saved {
     signature: String,
 }
 
-pub fn load_once(http: Option<&Http>, paths: &Paths) {
+/// ICASYS: there is no hosted catalog (ArtCraft's is signed with ArtCraft's key and lists ArtCraft's apps), so
+/// nothing is downloaded: the bundled catalog, generated from icasys-brand/apps.json, is the catalog.
+pub fn load_once(_http: Option<&Http>, _paths: &Paths) {}
+
+/// ArtCraft's signed getartcraft.com catalog refresh, kept as upstream wrote it and never called.
+#[allow(dead_code)]
+fn artcraft_load_once(http: Option<&Http>, paths: &Paths) {
     LOADED.call_once(|| {
         let cache = paths.feed_cache().with_file_name("launcher-catalog.json");
         let remote = http.ok_or_else(|| "HTTPS unavailable".to_string()).and_then(|h| {

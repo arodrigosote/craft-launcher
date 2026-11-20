@@ -93,7 +93,7 @@ fn main() -> ExitCode {
     if let Some(logs) = logs {
         match artcraft_launcher_native::paths::Paths::new() {
             Ok(paths) => match logs.attach_dir(&paths.logs()) {
-                Ok(path) => log::info!("ArtCraft Launcher {}, log file {}", env!("CARGO_PKG_VERSION"), path.display()),
+                Ok(path) => log::info!("ICASYS Lanzador {}, log file {}", env!("CARGO_PKG_VERSION"), path.display()),
                 Err(e) => {
                     logs.no_file();
                     log::warn!("no log file: {e}");
@@ -149,7 +149,7 @@ fn main() -> ExitCode {
             let result = {
                 let (waker, launcher) = (waker.clone(), &mut launcher);
                 eframe::run_native(
-                    "ArtCraft Launcher",
+                    "ICASYS Lanzador",
                     native_options(hidden, attempt),
                     Box::new(move |cc| {
                         launcher.open(cc, &waker);
@@ -189,7 +189,7 @@ fn native_options(hidden: bool, backends: Option<eframe::wgpu::Backends>) -> efr
     let icon =
         eframe::icon_data::from_png_bytes(include_bytes!("../../../assets/app-icon/hicolor/256x256/apps/ai.storyteller.artcraft-launcher.png")).ok();
     let mut viewport = egui::ViewportBuilder::default()
-        .with_title("ArtCraft Launcher")
+        .with_title("ICASYS Lanzador")
         .with_app_id(APP_ID)
         .with_inner_size([1120.0, 760.0])
         .with_min_inner_size([720.0, 500.0])
@@ -317,7 +317,7 @@ fn report_startup_failure(backend: Option<eframe::wgpu::Backends>, error: &efram
     let message = startup_failure_message(lang, &backend_label(backend), &error.to_string());
     log::error!("{message}");
     rfd::MessageDialog::new()
-        .set_title("ArtCraft Launcher")
+        .set_title("ICASYS Lanzador")
         .set_description(message)
         .set_level(rfd::MessageLevel::Error)
         .set_buttons(rfd::MessageButtons::Ok)
@@ -327,7 +327,7 @@ fn report_startup_failure(backend: Option<eframe::wgpu::Backends>, error: &efram
 /// The startup-failure dialog's text in `lang`: the English message is the lookup key, and the
 /// `@msg` row carries the placeholders over into the translation, as every status message does.
 fn startup_failure_message(lang: i18n::Lang, backend: &str, error: &str) -> String {
-    let english = format!("ArtCraft Launcher couldn't start its window on {backend}: {error}");
+    let english = format!("ICASYS Lanzador couldn't start its window on {backend}: {error}");
     i18n::message(lang, &english)
 }
 
@@ -513,7 +513,7 @@ fn wgpu_options(backends: Option<eframe::wgpu::Backends>) -> eframe::WgpuConfigu
 /// internal error, the device is lost and the launcher exits at startup (#344). Intel Macs skip
 /// them, and other platforms keep wgpu's default. The launcher issues no indirect draws or
 /// dispatches. `WGPU_VALIDATION_INDIRECT_CALL=1` still turns them back on. PhotoCraft does the same
-/// (storytold/photocraft#3171).
+/// (arodrigosote/photocraft#3171).
 #[cfg(any(target_os = "macos", test))]
 fn skips_indirect_validation(os: &str, intel: bool) -> bool {
     os == "macos" && intel
@@ -677,7 +677,7 @@ impl Host for DesktopHost {
             #[cfg(target_os = "macos")]
             claim_notification_identity();
             let mut n = notify_rust::Notification::new();
-            n.summary(&title).body(&body).appname("ArtCraft Launcher");
+            n.summary(&title).body(&body).appname("ICASYS Lanzador");
             #[cfg(windows)]
             n.app_id(APP_ID);
             #[cfg(all(unix, not(target_os = "macos")))]

@@ -11,6 +11,7 @@ pub use semver::Version;
 pub fn parse(text: &str) -> Option<Version> {
     let t = text.trim();
     let t = t.strip_prefix("artcraft-v").unwrap_or(t);
+    let t = icasys_upstream(t);
     let t = t.strip_prefix(['v', 'V']).unwrap_or(t);
     if t.is_empty() || t.len() > 64 {
         return None;
@@ -31,6 +32,18 @@ pub fn parse(text: &str) -> Option<Version> {
         return Version::parse(&format!("{core}.0{rest}")).ok();
     }
     None
+}
+
+/// ICASYS editions name the upstream version they are built from: the tag `icasys-v<X.Y.Z>-<n>` and the Debian
+/// version `<X.Y.Z>-icasys<n>` both read as `X.Y.Z`. `n` counts ICASYS rebuilds of that version; it is never a
+/// pre-release (a `.deb` of the latest edition must not look older than the release).
+fn icasys_upstream(t: &str) -> &str {
+    let numeric = |n: &str| !n.is_empty() && n.bytes().all(|b| b.is_ascii_digit());
+    let t = match t.strip_prefix("icasys-v") {
+        Some(rest) => rest.rsplit_once('-').filter(|(_, n)| numeric(n)).map_or(rest, |(v, _)| v),
+        None => t,
+    };
+    t.rsplit_once("-icasys").filter(|(_, n)| numeric(n)).map_or(t, |(v, _)| v)
 }
 
 /// Reads a version as a system package manager reports it, dropping what the packaging adds:
@@ -168,6 +181,28 @@ mod tests {
         // The bug this guards: 0.5.0-1 used to read as a pre-release, so an installed .deb of the
         // latest release always looked out of date.
         assert!(!is_update(&v("0.5.0"), &parse_package("0.5.0-1").unwrap()));
+    }
+
+    #[test]
+    fn reads_icasys_tags_and_debian_versions() {
+        assert_eq!(v("icasys-v0.23.1-1"), Version::new(0, 23, 1));
+        assert_eq!(v("icasys-v0.23.1-12"), Version::new(0, 23, 1));
+        assert_eq!(v("icasys-v0.23.1"), Version::new(0, 23, 1));
+        assert_eq!(v("icasys-v0.3.0-rc.1-2").to_string(), "0.3.0-rc.1");
+        assert_eq!(v("0.23.1-icasys1"), Version::new(0, 23, 1));
+        let p = |s: &str| parse_package(s).map(|v| v.to_string());
+        assert_eq!(p("0.23.1-icasys1").as_deref(), Some("0.23.1"));
+        assert_eq!(p("1:0.23.1-icasys2").as_deref(), Some("0.23.1"));
+        // An installed .deb of the latest edition is current, not a pre-release behind it.
+        assert!(is_stable(&parse_package("0.23.1-icasys1").unwrap()));
+        assert!(!is_update(&v("icasys-v0.23.1-2"), &parse_package("0.23.1-icasys1").unwrap()));
+        assert!(!is_update(&v("icasys-v0.23.1-1"), &v("0.23.1")), "the MSI and the .app record X.Y.Z");
+        assert!(is_update(&v("icasys-v0.24.0-1"), &parse_package("0.23.1-icasys3").unwrap()));
+        for bad in ["icasys-v", "icasys-vx.y.z-1", "icasys-0.23.1-1", "0.23.1-icasys"] {
+            assert_ne!(parse(bad), Some(Version::new(0, 23, 1)), "{bad}");
+        }
+        assert_eq!(parse("icasys-v"), None);
+        assert_eq!(parse("icasys-vx.y.z-1"), None);
     }
 
     #[test]

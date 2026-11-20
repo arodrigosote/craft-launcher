@@ -8,7 +8,7 @@ use std::time::Duration;
 
 use sha2::{Digest, Sha256};
 
-const USER_AGENT: &str = concat!("ArtCraftLauncher/", env!("CARGO_PKG_VERSION"));
+const USER_AGENT: &str = concat!("ICASYS-Lanzador/", env!("CARGO_PKG_VERSION"));
 /// Largest JSON or text answer we read.
 const MAX_SMALL: u64 = 4 << 20;
 /// Largest GitHub API answer we read: 100 releases of an app with 49 assets are about 10 MB.
@@ -202,7 +202,7 @@ impl Http {
 
     /// Catalog resources remain on the pinned HTTPS website; redirect responses are refused.
     pub fn get_catalog_bytes(&self, url: &str, max: usize) -> Result<Option<Vec<u8>>, String> {
-        if !url.starts_with("https://getartcraft.com/") {
+        if !url.starts_with("https://icasys.mx/") {
             return Err("catalog resources must use the pinned HTTPS website".into());
         }
         Self::get_bytes_with(&self.no_redirect, url, max)
@@ -634,7 +634,7 @@ pub(crate) mod tests {
 
     #[test]
     fn host_is_what_follows_the_scheme() {
-        assert_eq!(host("https://api.github.com/repos/storytold/wordcraft"), "api.github.com");
+        assert_eq!(host("https://api.github.com/repos/arodrigosote/wordcraft"), "api.github.com");
         assert_eq!(host("http://127.0.0.1:8080"), "127.0.0.1:8080");
         assert_eq!(host("not a url"), "not a url");
     }
@@ -651,7 +651,7 @@ pub(crate) mod tests {
         assert!(is_unreachable(&http.redirect_target(&format!("http://{gone}/latest")).unwrap_err()));
         // A refusal is an answer, and so is a body that can't be read.
         assert!(!is_unreachable("GitHub refused the request (HTTP 403)"));
-        assert!(!is_unreachable(&format!("{} answered HTTP 503", host("https://github.com/storytold/photocraft/releases/latest"))));
+        assert!(!is_unreachable(&format!("{} answered HTTP 503", host("https://github.com/arodrigosote/photocraft/releases/latest"))));
         assert!(!is_unreachable("unreadable answer from GitHub (the answer is larger than 4194304 bytes)"));
     }
 
@@ -1049,10 +1049,10 @@ pub(crate) mod tests {
     #[ignore = "needs network access"]
     fn downloads_a_real_release_asset() {
         let http = Http::new().unwrap();
-        let Fetched::Body { text, .. } = http.get_api("https://api.github.com/repos/storytold/wordcraft/releases/latest", None).unwrap() else {
+        let Fetched::Body { text, .. } = http.get_api("https://api.github.com/repos/arodrigosote/wordcraft/releases/latest", None).unwrap() else {
             panic!("no release")
         };
-        let release = artcraft_launcher_core::release::parse_github_release(&text, "storytold/wordcraft").unwrap();
+        let release = artcraft_launcher_core::release::parse_github_release(&text, "arodrigosote/wordcraft").unwrap();
         let sums_url = &release.sums_asset().unwrap().url;
         let sums = artcraft_launcher_core::release::parse_sha256sums(&http.get_text(sums_url).unwrap().unwrap());
         let asset = release.assets.iter().find(|a| a.name.ends_with("freebsd-x86_64.tar.gz")).unwrap();
@@ -1066,7 +1066,7 @@ pub(crate) mod tests {
     /// Answers one request with `head` (status line and headers) and an empty body.
     fn answer_once(head: String) -> String {
         let listener = TcpListener::bind("127.0.0.1:0").unwrap();
-        let url = format!("http://{}/repos/storytold/photocraft/releases/latest", listener.local_addr().unwrap());
+        let url = format!("http://{}/repos/arodrigosote/photocraft/releases/latest", listener.local_addr().unwrap());
         std::thread::spawn(move || {
             let Ok((mut stream, _)) = listener.accept() else { return };
             let mut reader = BufReader::new(stream.try_clone().unwrap());

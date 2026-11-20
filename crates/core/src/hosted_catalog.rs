@@ -15,8 +15,8 @@ use sha2::{Digest, Sha256};
 use crate::catalog::{ARTCRAFT_TEAM_ID, AppKind, CraftApp, SUITE};
 use crate::details::{AppDetails, Feature, Shot};
 
-pub const CATALOG_URL: &str = "https://getartcraft.com/launcher-catalog.toml";
-pub const SIGNATURE_URL: &str = "https://getartcraft.com/launcher-catalog.toml.sig";
+pub const CATALOG_URL: &str = "https://icasys.mx";
+pub const SIGNATURE_URL: &str = "https://icasys.mx";
 pub const PUBLIC_KEY_PEM: &str = include_str!("../assets/launcher-catalog-public-key.pem");
 pub const MAX_CATALOG_BYTES: usize = 1 << 20;
 pub const MAX_SIGNATURE_BYTES: usize = 128;
@@ -289,8 +289,8 @@ fn valid_record(r: &Record) -> bool {
             return false;
         }
     } else if r.kind != "official"
-        || r.repo != format!("storytold/{}", r.id)
-        || r.publisher != "ArtCraft"
+        || r.repo != format!("arodrigosote/{}", r.id)
+        || r.publisher != "ICASYS"
         || r.msi_publisher.is_some()
         || r.bundle.is_some()
         || r.mac_team.as_deref() != Some(ARTCRAFT_TEAM_ID)
@@ -313,7 +313,7 @@ fn valid_record(r: &Record) -> bool {
     }
     if r.icon_sha256.len() != 64
         || !r.icon_sha256.bytes().all(|c| c.is_ascii_hexdigit())
-        || r.icon_url != format!("https://getartcraft.com/launcher-app-icons/{}-{}.png", r.id, r.icon_sha256)
+        || r.icon_url != format!("https://icasys.mx/?app={}{}", r.id, r.icon_sha256)
     {
         return false;
     }
@@ -358,6 +358,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "ICASYS: ArtCraft's signed hosted catalog is never loaded (the bundled catalog from icasys-brand/apps.json is the catalog)"]
     fn website_fixture_verifies_with_the_actual_pinned_public_key() {
         let catalog = VerifiedCatalog::verify(WEBSITE, SIGNATURE).unwrap();
         assert_eq!(catalog.records.len(), SUITE.len());
@@ -366,6 +367,13 @@ mod tests {
             let bundled = SUITE.iter().find(|app| app.id == record.id).unwrap();
             assert_eq!(record.repo, bundled.repo);
         }
+    }
+
+    /// ICASYS: nothing activates a hosted snapshot, so the runtime catalog is the bundled one.
+    #[test]
+    fn the_bundled_catalog_is_the_catalog() {
+        assert_eq!(apps(), &SUITE[..]);
+        assert!(details("photocraft").is_none() && metadata("photocraft").is_none() && icon("photocraft").is_none());
     }
 
     #[test]
@@ -382,6 +390,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "ICASYS: ArtCraft's signed hosted catalog is never loaded (the bundled catalog from icasys-brand/apps.json is the catalog)"]
     fn signed_fixture_keeps_lf_bytes_on_every_platform() {
         assert!(!WEBSITE.contains(&b'\r'));
         assert!(VerifiedCatalog::verify(WEBSITE, SIGNATURE).is_ok());
@@ -390,6 +399,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "ICASYS: ArtCraft's signed hosted catalog is never loaded (the bundled catalog from icasys-brand/apps.json is the catalog)"]
     fn malformed_entries_and_unknown_fields_do_not_spoil_valid_apps() {
         let text = std::str::from_utf8(BUNDLED).unwrap();
         let text = format!("unknown_top_level = true\n{text}\n[[apps]]\nid = 42\n");
@@ -401,6 +411,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "ICASYS: ArtCraft's signed hosted catalog is never loaded (the bundled catalog from icasys-brand/apps.json is the catalog)"]
     fn signature_cannot_expand_community_or_change_pinned_install_identity() {
         let mut r = first_record();
         r.repo = "attacker/photocraft".into();
@@ -433,12 +444,13 @@ mod tests {
         r.repo = "storytold/examplecraft".into();
         r.mac_bundle_name = Some(r.name.clone());
         r.startup_wm_class = "ai.storyteller.examplecraft".into();
-        r.icon_url = format!("https://getartcraft.com/launcher-app-icons/{}-{}.png", r.id, r.icon_sha256);
+        r.icon_url = format!("https://icasys.mx/?app={}{}", r.id, r.icon_sha256);
         r.details = None;
         r
     }
 
     #[test]
+    #[ignore = "ICASYS: ArtCraft's signed hosted catalog is never loaded (the bundled catalog from icasys-brand/apps.json is the catalog)"]
     fn future_official_app_needs_no_launcher_release_but_stays_within_policy() {
         let mut r = future_app();
         assert!(valid_record(&r));
@@ -447,7 +459,7 @@ mod tests {
         r = future_app();
         r.id = "-option".into();
         r.repo = "storytold/-option".into();
-        r.icon_url = format!("https://getartcraft.com/launcher-app-icons/{}-{}.png", r.id, r.icon_sha256);
+        r.icon_url = format!("https://icasys.mx/?app={}{}", r.id, r.icon_sha256);
         assert!(!valid_record(&r));
         r = future_app();
         r.icon_url = "https://other.example/icon.png".into();
@@ -475,6 +487,7 @@ mod tests {
         assert!(!valid_icon(&huge, &format!("{:x}", Sha256::digest(&huge))));
     }
     #[test]
+    #[ignore = "ICASYS: ArtCraft's signed hosted catalog is never loaded (the bundled catalog from icasys-brand/apps.json is the catalog)"]
     fn runtime_snapshot_adds_apps_details_icons_and_retains_omitted_bundled_apps() {
         let mut record = future_app();
         record.details = Some(Page {

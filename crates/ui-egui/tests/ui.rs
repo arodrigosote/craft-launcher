@@ -161,13 +161,13 @@ fn release(id: &str, v: &str, at: i64) -> Release {
         version: version::parse(v),
         name: format!("v{v}"),
         published_at: Some(at),
-        html_url: format!("https://github.com/storytold/{id}/releases/tag/v{v}"),
+        html_url: format!("https://github.com/arodrigosote/{id}/releases/tag/v{v}"),
         notes: "## What's Changed\n* Faster things by @a in https://github.com/storytold/x/pull/1".into(),
         prerelease: false,
         assets: vec![Asset {
             name: name.clone(),
             size: 150 << 20,
-            url: format!("https://github.com/storytold/{id}/releases/download/v{v}/{name}"),
+            url: format!("https://github.com/arodrigosote/{id}/releases/download/v{v}/{name}"),
             sha256: None,
         }],
     }
@@ -1589,7 +1589,7 @@ fn no_photocraft_download_here(mut ev: Vec<Event>) -> Vec<Event> {
         {
             for a in &mut r.assets {
                 a.name = "photocraft-0.5.0-windows-x64.msi".into();
-                a.url = "https://github.com/storytold/photocraft/releases/download/v0.5.0/photocraft-0.5.0-windows-x64.msi".into();
+                a.url = "https://github.com/arodrigosote/photocraft/releases/download/v0.5.0/photocraft-0.5.0-windows-x64.msi".into();
             }
         }
     }
@@ -1756,8 +1756,8 @@ fn grid_shows_every_status_and_installs_on_click() {
     assert!(updated.iter().all(|l| l.starts_with("Last updated: Oct ") && l.ends_with(", 2026")), "{updated:?}");
     // The window has no title bar of its own here (the web build, and the tests).
     assert!(h.query_by_label("Close").is_none());
-    assert!(h.query_all_by_label_contains("Discord").count() >= 1); // the footer icon (the header has none)
-    assert!(h.query_by_label("Join the ArtCraft community on Discord").is_none(), "no Discord link in the header");
+    assert!(h.query_all_by_label_contains("ICASYS Community").count() >= 1); // the footer icon (the header has none)
+    assert!(h.query_by_label("ICASYS Community").is_none(), "no Discord link in the header");
     assert!(h.query_all_by_label("Coming soon").count() >= 1);
     h.get_by_label_contains("48 MB of 131 MB");
     h.get_by_label("Update all (2)").click();
@@ -2377,7 +2377,7 @@ fn the_first_close_to_the_tray_is_explained_once() {
     l.hidden_to_tray(&mut host);
     assert!(l.settings.tray_hint_shown);
     assert_eq!(host.0.len(), 1, "{:?}", host.0);
-    assert_eq!(host.0[0].0, "ArtCraft Launcher is still running");
+    assert_eq!(host.0[0].0, "ICASYS Lanzador is still running");
     assert!(host.0[0].1.contains("tray icon"), "{}", host.0[0].1);
 }
 
@@ -2431,9 +2431,9 @@ fn settings_link_to_discord() {
         "the Settings hero icon must not repeat its heading"
     );
     snapshot(&mut h, "settings-dark");
-    h.get_by_label("Questions, ideas and news from the ArtCraft team");
+    h.get_by_label("Help and information from ICASYS");
     // The footer icon and the button in Settings.
-    assert!(h.query_all_by_label_contains("Discord").count() >= 2);
+    assert!(h.query_all_by_label_contains("ICASYS Community").count() >= 2);
 }
 
 #[test]
@@ -2473,7 +2473,7 @@ fn links_to_the_website_github_and_each_apps_pages() {
     let (mut h, _) = harness(ViewMode::Grid, egui::Theme::Dark, true);
     h.run_steps(6);
     // Footer: website, GitHub and Discord.
-    for label in ["Website", "GitHub", "Discord"] {
+    for label in ["Website", "GitHub", "ICASYS Community"] {
         assert!(h.query_all_by_label(label).count() >= 1, "{label}");
     }
     // Cards: every app links to its repo and to its own page on getartcraft.com (plus the footer's).
@@ -2523,14 +2523,14 @@ fn all_opened(h: &mut Harness<'_, Option<LauncherUi>>, label: &str) -> Vec<Strin
 fn links_open_the_right_pages() {
     let (mut h, _) = harness(ViewMode::Grid, egui::Theme::Dark, true);
     h.run_steps(6);
-    assert_eq!(click_opens(&mut h, "Discord").as_deref(), Some("https://discord.gg/artcraft"));
+    assert_eq!(click_opens(&mut h, "ICASYS Community").as_deref(), Some("https://icasys.mx"));
     // The footer's ArtCraft links and each card's own pages.
     let github = all_opened(&mut h, "GitHub");
     assert!(github.contains(&"https://github.com/storytold".to_string()), "{github:?}");
-    assert!(github.contains(&"https://github.com/storytold/photocraft".to_string()), "{github:?}");
+    assert!(github.contains(&"https://github.com/arodrigosote/photocraft".to_string()), "{github:?}");
     let sites = all_opened(&mut h, "Website");
-    assert!(sites.contains(&"https://getartcraft.com".to_string()), "{sites:?}");
-    assert_eq!(sites, vec!["https://getartcraft.com".to_string()], "{sites:?}");
+    assert!(sites.contains(&"https://icasys.mx".to_string()), "{sites:?}");
+    assert_eq!(sites, vec!["https://icasys.mx".to_string()], "{sites:?}");
     // Social icons in the footer.
     assert_eq!(click_opens(&mut h, "X").as_deref(), Some("https://x.com/get_artcraft"));
     assert_eq!(click_opens(&mut h, "YouTube").as_deref(), Some("https://www.youtube.com/@OfficialArtcraftStudios"));
@@ -2549,7 +2549,7 @@ fn links_open_the_right_pages() {
 /// it carries an opener metacharacter, whether it is shown on a card or in the launcher dialog.
 #[test]
 fn hostile_release_asset_urls_never_reach_the_opener() {
-    const HOSTILE: &str = "https://github.com/storytold/photocraft/releases/download/v0.5.0/photocraft-0.5.0-macos-universal.dmg|calc.exe";
+    const HOSTILE: &str = "https://github.com/arodrigosote/photocraft/releases/download/v0.5.0/photocraft-0.5.0-macos-universal.dmg|calc.exe";
 
     let mut ev = events();
     for event in &mut ev {
@@ -2581,7 +2581,7 @@ fn hostile_release_asset_urls_never_reach_the_opener() {
 fn discord_link_opens_app_when_discord_is_installed() {
     let (mut h, _) = harness_with_discord(Some(artcraft_launcher_core::catalog::DISCORD_APP_URL));
     h.run_steps(6);
-    assert_eq!(click_opens(&mut h, "Discord").as_deref(), Some("discord://-/invite/artcraft"));
+    assert_eq!(click_opens(&mut h, "ICASYS Community").as_deref(), Some("discord://-/invite/artcraft"));
 }
 
 #[test]
@@ -2763,8 +2763,8 @@ fn feed_announcements_and_alerts_show_until_dismissed() {
     let sent = Rc::new(RefCell::new(Vec::new()));
     let mut evs = events();
     evs.push(Event::Notices {
-        announcements: vec![notice("a1", "CADCraft 1.0 is out", Some("https://getartcraft.com/news"))],
-        alerts: vec![notice("x1", "Security update", Some("https://getartcraft.com/security"))],
+        announcements: vec![notice("a1", "CADCraft 1.0 is out", Some("https://icasys.mx"))],
+        alerts: vec![notice("x1", "Security update", Some("https://icasys.mx"))],
     });
     let mut backend = Some(Fake {
         events: evs,
@@ -2907,7 +2907,7 @@ fn a_freebsd_system_binary_is_not_offered_an_update_it_would_refuse() {
         assets: vec![Asset {
             name: name.into(),
             size: 150 << 20,
-            url: format!("https://github.com/storytold/photocraft/releases/download/v0.5.0/{name}"),
+            url: format!("https://github.com/arodrigosote/photocraft/releases/download/v0.5.0/{name}"),
             sha256: None,
         }],
         ..release("photocraft", "0.5.0", NOW - 86_400)
@@ -3573,7 +3573,7 @@ fn the_rate_limit_notice_never_runs_under_the_footer_links() {
         assert!(notice.width() >= 120.0 && notice.right() <= width, "{width}: notice {notice:?}");
         // Everything on the footer's right: the website, GitHub and Discord icons and the social icons.
         let mut right = Vec::new();
-        for label in ["Website", "GitHub", "Discord", "X", "YouTube", "TikTok", "Instagram", "LinkedIn"] {
+        for label in ["Website", "GitHub", "ICASYS Community", "X", "YouTube", "TikTok", "Instagram", "LinkedIn"] {
             right.extend(h.query_all_by_label(label).map(|n| n.rect()).filter(|r| (r.center().y - notice.center().y).abs() < 12.0));
         }
         assert_eq!(right.len(), 8, "{width}: {right:?}");
@@ -3660,7 +3660,7 @@ fn assert_header_at_width(h: &mut Harness<'_, Option<LauncherUi>>, bar: artcraft
     for label in ["Show apps as cards", "Show apps as a table", "Settings", "Check for updates"] {
         let rect = h.get_by_label(label).rect();
         assert!(rect.left() >= 0.0 && rect.right() <= width, "{bar:?} {width}: {label} {rect:?}");
-        if let Some(text) = h.query_by_label("Craft App Suite") {
+        if let Some(text) = h.query_by_label("ICASYS Apps") {
             assert!(!rect.intersects(text.rect()), "{bar:?} {width}: Craft App Suite overlaps {label} {rect:?}");
         }
     }
@@ -3672,7 +3672,7 @@ fn assert_header_at_width(h: &mut Harness<'_, Option<LauncherUi>>, bar: artcraft
     }
     if width == 1180.0 {
         assert!(h.query_by_label("Launcher").is_none());
-        h.get_by_label("Craft App Suite");
+        h.get_by_label("ICASYS Apps");
     }
     if [720.0, 800.0, 1180.0].contains(&width) {
         snapshot(h, &format!("header-{theme:?}-{bar:?}-{width}"));
@@ -3937,7 +3937,7 @@ fn download_size_preview_uses_the_managed_plan_or_manual_platform_formats() {
             .map(|(suffix, size)| Asset {
                 name: format!("photocraft-0.5.0-{suffix}"),
                 size,
-                url: format!("https://github.com/storytold/photocraft/releases/download/v0.5.0/photocraft-0.5.0-{suffix}"),
+                url: format!("https://github.com/arodrigosote/photocraft/releases/download/v0.5.0/photocraft-0.5.0-{suffix}"),
                 sha256: None,
             })
             .collect();

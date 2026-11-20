@@ -333,7 +333,7 @@ mod tests {
     use super::*;
     use std::cell::Cell;
 
-    const REPO: &str = "storytold/photocraft";
+    const REPO: &str = "arodrigosote/photocraft";
     /// What a blocked `api.github.com` leaves behind, and what github.com then says in turn.
     const NO_API: &str = "couldn't reach GitHub (io: connection refused)";
     const NO_PAGES: &str = "couldn't reach github.com (io: connection refused)";
@@ -437,12 +437,12 @@ mod tests {
         // github.com sends a repo without releases to its release list. A sign-in page from a
         // captive portal or a filtering proxy must not be read the same way: the saved answer is
         // better than a confident "Coming soon" on every card.
-        assert!(is_release_list("https://github.com/storytold/photocraft/releases", REPO));
-        assert!(is_release_list("https://github.com/storytold/photocraft/releases/", REPO));
+        assert!(is_release_list("https://github.com/arodrigosote/photocraft/releases", REPO));
+        assert!(is_release_list("https://github.com/arodrigosote/photocraft/releases/", REPO));
         for elsewhere in [
-            "https://github.com/storytold/photocraft/releases/tag/v0.6.0",
-            "https://github.com/storytold/photocraft/releases/latest",
-            "https://github.com/storytold/photocraft",
+            "https://github.com/arodrigosote/photocraft/releases/tag/v0.6.0",
+            "https://github.com/arodrigosote/photocraft/releases/latest",
+            "https://github.com/arodrigosote/photocraft",
             "https://github.com/someone-else/photocraft/releases",
             "http://portal.example/login?continue=github.com",
         ] {

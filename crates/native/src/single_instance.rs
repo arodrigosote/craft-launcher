@@ -43,7 +43,8 @@ use std::time::{Duration, Instant};
 
 use artcraft_launcher_core::version::{self, Version};
 
-const PORT: u16 = 47_413;
+/// ICASYS: not ArtCraft Launcher's 47413, so the two can run on one computer without showing or quitting each other.
+const PORT: u16 = 47_414;
 /// What launchers before the version handshake send (and still the answer to an unknown peer).
 const SHOW: &[u8] = b"artcraft-launcher:show";
 /// `hello <version> <nonce>`: a second start introduces itself with its version and client nonce.
@@ -69,7 +70,7 @@ const MAX_GREETING: usize = 256;
 fn token() -> Option<String> {
     use std::io::Read;
     let dir =
-        dirs::data_local_dir()?.join(if cfg!(any(target_os = "macos", target_os = "windows")) { "ArtCraft Launcher" } else { "artcraft-launcher" });
+        dirs::data_local_dir()?.join(if cfg!(any(target_os = "macos", target_os = "windows")) { "ICASYS Lanzador" } else { "icasys-lanzador" });
     let path = dir.join(".instance-token");
     if let Ok(mut f) = std::fs::File::open(&path) {
         let mut s = String::new();
